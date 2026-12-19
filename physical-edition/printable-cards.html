@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Turquoise Compass — Complete 22-Card Collector Deck</title>
+  <link rel="stylesheet" href="./fonts/fonts.css" />
+  <style>
+    * { box-sizing: border-box; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    body { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; background: #07161e; color: #1e293b; }
+    .toolbar { background: #06131a; color: #faf3e0; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid #c8922e66; }
+    .btn { background: linear-gradient(90deg,#f3cd67,#d99b26); color: #141005; border: none; padding: 9px 18px; border-radius: 8px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    @media print {
+      .toolbar { display: none; }
+      body { background: white; }
+      .sheet { width: 100% !important; margin: 0 !important; box-shadow: none !important; }
+      .sheet:not(:last-child) { page-break-after: always; break-after: page; }
+    }
+    @page { size: A4 portrait; margin: 9mm; }
+
+    .sheet { width: min(192mm, 96vw); margin: 16px auto; background: #fffdf7; padding: 6.5mm; border-radius: 10px; box-shadow: 0 14px 36px rgba(0,0,0,0.45); }
+    .sheet-title { font-family: "Cinzel", serif; font-size: 12.5pt; color: #09212c; border-bottom: 2px solid #c8922e; padding-bottom: 4px; margin: 0 0 4.5mm; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5mm; }
+
+    /* Fixed 79mm height guarantees 3 rows fit one A4 page AND Sheet 5 backs align 1:1 with fronts */
+    .card { border: 2px dashed #64748b; border-radius: 12px; padding: 5.5px; height: 79mm; display: flex; background: #f6ecd4; }
+    .card-inner {
+      flex: 1;
+      border: 2px solid #c99738;
+      border-radius: 9px;
+      padding: 7px 9.5px;
+      background: radial-gradient(circle at 85% 12%, rgba(46,196,182,0.16), transparent 55%), radial-gradient(circle at 12% 88%, rgba(233,185,73,0.18), transparent 50%), linear-gradient(160deg, #fffdf8, #f4e6c6);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 18px rgba(180,123,25,0.12);
+    }
+    .card-inner::after { content: ""; position: absolute; inset: 3px; border: 1px solid rgba(13,92,99,0.22); border-radius: 6px; pointer-events: none; }
+    .card-art { width: 100%; height: 21mm; object-fit: cover; border-radius: 6px; border: 1.5px solid #c99738; margin-bottom: 4.5px; display: block; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; border-radius: 6px; padding: 3.5px 8px; color: #fff; font-size: 7.3pt; font-weight: 800; letter-spacing: 0.03em; }
+    .mission { background: linear-gradient(90deg,#0d5c63,#0a4247); }
+    .event { background: linear-gradient(90deg,#b45309,#853b06); }
+    .action { background: linear-gradient(90deg,#1d4ed8,#1e3a8a); }
+    .card-title { font-family: "Cinzel", serif; font-size: 9.8pt; font-weight: 800; color: #091d27; margin: 4px 0 2.5px; line-height: 1.2; }
+    .card-body { font-size: 7.9pt; line-height: 1.4; color: #1e293b; }
+    .card-motif { display: flex; align-items: center; justify-content: center; gap: 8px; opacity: 0.6; margin: 4px 0; }
+    .card-motif-line { height: 1px; flex: 1; background: linear-gradient(90deg, transparent, #c99738, transparent); }
+    .card-foot { border-top: 1px solid #c9973866; padding-top: 3.5px; margin-top: 4px; font-size: 6.9pt; color: #0f766e; font-weight: 800; display: flex; justify-content: space-between; gap: 6px; }
+
+    .card-back-inner {
+      flex: 1; border: 2px solid #e9b949; border-radius: 9px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 12px; color: #faf3e0; position: relative; overflow: hidden;
+    }
+    .back-mission { background: radial-gradient(circle, #124652, #071922); }
+    .back-event { background: radial-gradient(circle, #6b3410, #231005); }
+    .back-action { background: radial-gradient(circle, #1e3a8a, #091436); }
+    .back-emblem { width: 54px; height: 54px; border-radius: 999px; border: 2px solid #e9b949; display: flex; align-items: center; justify-content: center; font-size: 18pt; color: #8ce9df; margin-bottom: 8px; background: rgba(7,22,30,0.85); position: relative; z-index: 2; }
+    .back-mandala { position: absolute; width: 135px; height: 135px; opacity: 0.18; pointer-events: none; }
+    .back-label { font-family: "Cinzel", serif; font-size: 11.5pt; font-weight: 800; color: #fbe294; letter-spacing: 0.06em; position: relative; z-index: 2; }
+    .back-sub { font-size: 7.5pt; color: #cbd5e1; margin-top: 4px; position: relative; z-index: 2; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><strong>Complete 22-Card Print Deck (5 Sheets: 12 Missions, 6 Events, 4 Tactical Actions + Collector Backs):</strong> Enable <em>Background Graphics</em>.</div>
+    <button class="btn" onclick="window.print()">Print Complete 22-Card Deck</button>
+  </div>
+
+  <!-- SHEET 1: MISSION CARDS 1-6 -->
+  <div class="sheet">
+    <h2 class="sheet-title"><span>Mission Cards — Regions 1 to 3</span><span>Sheet 1 / 5</span></h2>
+    <div class="cards-grid">
+      <div class="card"><div class="card-inner"><div><img src="./assets/region-isfahan.jpg" alt="Isfahan" class="card-art" /><div class="card-head mission"><span>MISSION • ISFAHAN</span><span>ISF-M1</span></div><div class="card-title">Girih Tile Symmetry</div><div class="card-body">Place a <strong>Gold Rosette</strong> in the center square, <strong>Turquoise Stars</strong> in all four corners, and <strong>Lapis Borders</strong> along middle edges. Explain why symmetry matters in English.</div></div><div class="card-foot"><span>Seal of Sacred Craft</span><span>Audio: ISF-M1</span></div></div></div>
+      <div class="card"><div class="card-inner"><div><img src="./assets/region-isfahan.jpg" alt="Isfahan" class="card-art" /><div class="card-head mission"><span>MISSION • ISFAHAN</span><span>ISF-M2</span></div><div class="card-title">Brochure Error Hunt</div><div class="card-body">Find and fix 3 mistakes aloud: <em>"Naqsh-e Jahan has plain gray roofs. Artisans use factory machines and hide crafts in dark basements."</em></div></div><div class="card-foot"><span>+35 Wisdom</span><span>Audio: ISF-M2</span></div></div></div>
+      <div class="card"><div class="card-inner"><div><img src="./assets/region-hamadan.jpg" alt="Hamadan" class="card-art" /><div class="card-head mission"><span>MISSION • HAMADAN &amp; RAY</span><span>HAM-M1</span></div><div class="card-title">Avicenna’s Student Prescription</div><div class="card-body">Aria scrolls until 1:00 AM and skips breakfast. Select 3 healthy Iranian-Islamic habits and give advice using <strong>"should"</strong> and <strong>"because"</strong>.</div></div><div class="card-foot"><span>Seal of Balanced Healing</span><span>Audio: HAM-M1</span></div></div></div>
+      <div class="card"><div class="card-inner"><div><img src="./assets/region-hamadan.jpg" alt="Hamadan" class="card-art" /><div class="card-head mission"><span>MISSION • HAMADAN &amp; RAY</span><span>HAM-M2</span></div><div class="card-title">Elder Respect Mission</div><div class="card-body">Grandfather Karim feels lonely while grandchildren stare at screens. Name 3 caring English actions that honor elders.</div></div><div class="card-foot"><span>+35 Wisdom</span><span>Audio: HAM-M2</span></div></div></div>
+      <div class="card"><div class="card-inner"><div><img src="./assets/region-maragheh.jpg" alt="Maragheh" class="card-art" /><div class="card-head mission"><span>MISSION • MARAGHEH</span><span>MAR-M1</span></div><div class="card-title">Astrolabe Calibration</div><div class="card-body">Match <strong>Al-Khwarizmi</strong>, <strong>Al-Biruni</strong>, and <strong>Al-Tusi</strong> to their breakthroughs and explain how their work powers modern science.</div></div><div class="card-foot"><span>Seal of Celestial Truth</span><span>Audio: MAR-M1</span></div></div></div>
+      <div class="card"><div class="card-inner"><div><img src="./assets/region-maragheh.jpg" alt="Maragheh" class="card-art" /><div class="card-head mission"><span>MISSION • MARAGHEH</span><span>MAR-M2</span></div><div class="card-title">AI Fact Debugger</div><div class="card-body">Spot the AI hallucination: <em>"Nasir al-Din al-Tusi built the Maragheh Observatory in 1995 using modern satellites."</em> Correct the true date and explain why students verify AI.</div></div><div class="card-foot"><span>+35 Wisdom</span><span>Audio: MAR-M2</span></div></div></div>
+    </div>
+  </div>
+
+  <!-- SHEET 2: MISSION CARDS 7-12 -->
+  <div class="sheet">
+    <h2 class="sheet-title"><span>Mission Cards — Regions 4 to 6</span><span>Sheet 2 / 5</span></h2>
+    <div class="cards-grid">
+      <div class="card"><div class="card-inner"><div><img src="./assets/region-touran.jpg" alt="Touran" class="card-art" /><div class="card-head mission"><span>MISSION • TOURAN RESERVE</span><span>TOU-M1</span></div><div class="card-title">Qanat &amp; Wildlife Corridor</div><div class="card-body">Explain why underground <strong>Persian Qanats</strong> save desert water and how a Green Wildlife Bridge across the highway protects the Iranian Cheetah.</div></div><div class="card-foot"><span>Seal of Living Earth</span><span>Audio: TOU-M1</span></div></div></div>
+      <div class="card"><div class="card-inner"><div><img src="./assets/region-touran.jpg" alt="Touran" class="card-art" /><div class="card-head mission"><span>MISSION • TOURAN RESERVE</span><span>TOU-M2</span></div><div class="card-title">Youth Eco-Action Pledge</div><div class="card-body">Speak 2 realistic English actions Iranian students can practice at home and on nature trips to protect water and wildlife.</div></div><div class="card-foot"><span>+35 Wisdom</span><span>Audio: TOU-M2</span></div></div></div>
+      <div class="card"><div class="card-inner"><div><img src="./assets/region-shiraz.jpg" alt="Shiraz" class="card-art" /><div class="card-head mission"><span>MISSION • SHIRAZ &amp; MASHHAD</span><span>SHZ-M1</span></div><div class="card-title">Envoy Dialogue &amp; Bani Adam</div><div class="card-body">Answer a foreign reporter about Iranian hospitality in 2 polite English sentences, then order the 4 lines of Saadi’s <strong>Bani Adam</strong>.</div></div><div class="card-foot"><span>Seal of Radiant Soul</span><span>Audio: SHZ-M1</span></div></div></div>
+      <div class="card"><div class="card-inner"><div><img src="./assets/region-shiraz.jpg" alt="Shiraz" class="card-art" /><div class="card-head mission"><span>MISSION • SHIRAZ &amp; MASHHAD</span><span>SHZ-M2</span></div><div class="card-title">Four-Season Iran Guide</div><div class="card-body">Invite an international traveler to visit two contrasting sites (such as Mashhad hospitality and Shiraz gardens) using welcoming English.</div></div><div class="card-foot"><span>+35 Wisdom</span><span>Audio: SHZ-M2</span></div></div></div>
+      <div class="card"><div class="card-inner"><div><img src="./assets/region-tehran.jpg" alt="Tehran" class="card-art" /><div class="card-head mission"><span>MISSION • TEHRAN CYBER-HUB</span><span>TEH-M1</span></div><div class="card-title">Fact-Check &amp; Cyber Shield</div><div class="card-body">Compare aloud: <strong>(A)</strong> <em>"UNESCO recognizes Isfahan &amp; Persian Qanats as World Heritage"</em> vs. <strong>(B)</strong> <em>"URGENT: Enter your school password to win a free gaming tablet!"</em>&nbsp;Name Fact, Trap &amp; 1 cyber rule.</div></div><div class="card-foot"><span>Seal of Enlightened Future</span><span>Audio: TEH-M1</span></div></div></div>
+      <div class="card"><div class="card-inner"><div><img src="./assets/region-tehran.jpg" alt="Tehran" class="card-art" /><div class="card-head mission"><span>MISSION • TEHRAN CYBER-HUB</span><span>TEH-M2</span></div><div class="card-title">2035 Career Bridge</div><div class="card-body">Explain in 1 English sentence how learning English with math, art, or biology prepares you for a meaningful future career.</div></div><div class="card-foot"><span>+35 Wisdom</span><span>Audio: TEH-M2</span></div></div></div>
+    </div>
+  </div>
+
+  <!-- SHEET 3: ALL 6 SILK ROAD EVENT CARDS -->
+  <div class="sheet">
+    <h2 class="sheet-title"><span>Silk Road Cultural &amp; Modern Event Deck</span><span>Sheet 3 / 5</span></h2>
+    <div class="cards-grid">
+      <div class="card"><div class="card-inner"><div><div class="card-head event"><span>SILK ROAD EVENT</span><span>EVT-01</span></div><div class="card-title" style="margin-top:8px;">The Viral Rumor</div><div class="card-body" style="font-size:8.5pt;line-height:1.5;margin-top:4px;">A classmate shares an unsourced video claiming Persian Qanats no longer work anywhere in Iran. Ask for a reliable source or share immediately?</div></div><div class="card-motif"><span class="card-motif-line"></span><span style="color:#b45309;font-size:10pt;">❖</span><span class="card-motif-line"></span></div><div class="card-foot"><span>Reward: +20 Wisdom</span><span>Audio: EVT-01</span></div></div></div>
+      <div class="card"><div class="card-inner"><div><div class="card-head event"><span>SILK ROAD EVENT</span><span>EVT-02</span></div><div class="card-title" style="margin-top:8px;">Caravansarai Elder</div><div class="card-body" style="font-size:8.5pt;line-height:1.5;margin-top:4px;">An elderly calligrapher offers traditional wisdom at a roadside teahouse. Put away your phone and listen respectfully, or take a selfie and rush off?</div></div><div class="card-motif"><span class="card-motif-line"></span><span style="color:#b45309;font-size:10pt;">❖</span><span class="card-motif-line"></span></div><div class="card-foot"><span>Reward: +1 Roll / Energy &amp; +20 Wisdom</span><span>Audio: EVT-02</span></div></div></div>
+      <div class="card"><div class="card-inner"><div><div class="card-head event"><span>SILK ROAD EVENT</span><span>EVT-03</span></div><div class="card-title" style="margin-top:8px;">Fast-Fashion Temptation</div><div class="card-body" style="font-size:8.5pt;line-height:1.5;margin-top:4px;">Your team needs souvenirs for an international youth festival. Buy cheap plastic copies or authentic hand-printed Kalamkari cloth with an English story card?</div></div><div class="card-motif"><span class="card-motif-line"></span><span style="color:#b45309;font-size:10pt;">❖</span><span class="card-motif-line"></span></div><div class="card-foot"><span>Reward: +25 Wisdom</span><span>Audio: EVT-03</span></div></div></div>
+      <div class="card"><div class="card-inner"><div><div class="card-head event"><span>SILK ROAD EVENT</span><span>EVT-04</span></div><div class="card-title" style="margin-top:8px;">Late-Night Screen Trap</div><div class="card-body" style="font-size:8.5pt;line-height:1.5;margin-top:4px;">It is 1:00 AM before your English presentation. Keep scrolling social videos or follow Avicenna’s rule: switch on airplane mode and rest well?</div></div><div class="card-motif"><span class="card-motif-line"></span><span style="color:#b45309;font-size:10pt;">❖</span><span class="card-motif-line"></span></div><div class="card-foot"><span>Reward: +1 Roll / Energy &amp; +20 Wisdom</span><span>Audio: EVT-04</span></div></div></div>
+      <div class="card"><div class="card-inner"><div><div class="card-head event"><span>SILK ROAD EVENT</span><span>EVT-05</span></div><div class="card-title" style="margin-top:8px;">AI Translation Slip</div><div class="card-body" style="font-size:8.5pt;line-height:1.5;margin-top:4px;">An auto-translator misspells Khwarizmi and gets algebra’s history wrong on a school poster. Edit the English yourself citing <em>Al-Jabr</em> or leave it?</div></div><div class="card-motif"><span class="card-motif-line"></span><span style="color:#b45309;font-size:10pt;">❖</span><span class="card-motif-line"></span></div><div class="card-foot"><span>Reward: +25 Wisdom</span><span>Audio: EVT-05</span></div></div></div>
+      <div class="card"><div class="card-inner"><div><div class="card-head event"><span>SILK ROAD EVENT</span><span>EVT-06</span></div><div class="card-title" style="margin-top:8px;">Lost Backpacker at the Bazaar</div><div class="card-body" style="font-size:8.5pt;line-height:1.5;margin-top:4px;">A polite tourist asks for directions to the Historic Mosque and Pottery Market. Give clear step-by-step English directions with warm hospitality!</div></div><div class="card-motif"><span class="card-motif-line"></span><span style="color:#b45309;font-size:10pt;">❖</span><span class="card-motif-line"></span></div><div class="card-foot"><span>Reward: +25 Wisdom</span><span>Audio: EVT-06</span></div></div></div>
+    </div>
+  </div>
+
+  <!-- SHEET 4: TACTICAL ACTION CARDS -->
+  <div class="sheet">
+    <h2 class="sheet-title"><span>Tactical Action Cards (Strategy Deck)</span><span>Sheet 4 / 5 • Print 2× for 4 Players</span></h2>
+    <div class="cards-grid">
+      <div class="card"><div class="card-inner"><div><div class="card-head action"><span>TACTICAL ACTION</span><span>ACT-01</span></div><div class="card-title" style="margin-top:8px;">Silk Road Caravan</div><div class="card-body" style="font-size:8.6pt;line-height:1.52;margin-top:4px;">Play before rolling the Compass Die to jump <strong>+2 extra spaces</strong> along the Silk Road track toward any Sanctuary!</div></div><div class="card-motif"><span class="card-motif-line"></span><span style="color:#1d4ed8;font-size:10pt;">⚡</span><span class="card-motif-line"></span></div><div class="card-foot"><span>Strategy Deck</span><span>Keep in Hand</span></div></div></div>
+      <div class="card"><div class="card-inner"><div><div class="card-head action"><span>TACTICAL ACTION</span><span>ACT-02</span></div><div class="card-title" style="margin-top:8px;">Astrolabe Shield</div><div class="card-body" style="font-size:8.6pt;line-height:1.52;margin-top:4px;">Blocks any <strong>Desert Mirage</strong> or <strong>Signal Storm</strong> hazard space—keep your turn and continue advancing smoothly!</div></div><div class="card-motif"><span class="card-motif-line"></span><span style="color:#1d4ed8;font-size:10pt;">⚡</span><span class="card-motif-line"></span></div><div class="card-foot"><span>Defense Card</span><span>Keep in Hand</span></div></div></div>
+      <div class="card"><div class="card-inner"><div><div class="card-head action"><span>TACTICAL ACTION</span><span>ACT-03</span></div><div class="card-title" style="margin-top:8px;">Scholar’s Momentum</div><div class="card-body" style="font-size:8.6pt;line-height:1.52;margin-top:4px;">Gain <strong>+20 Bonus Wisdom</strong> when you claim your next Sanctuary Seal!</div></div><div class="card-motif"><span class="card-motif-line"></span><span style="color:#1d4ed8;font-size:10pt;">⚡</span><span class="card-motif-line"></span></div><div class="card-foot"><span>Wisdom Boost</span><span>Keep in Hand</span></div></div></div>
+      <div class="card"><div class="card-inner"><div><div class="card-head action"><span>TACTICAL ACTION</span><span>ACT-04</span></div><div class="card-title" style="margin-top:8px;">Friendly Debate</div><div class="card-body" style="font-size:8.6pt;line-height:1.52;margin-top:4px;">Challenge all rivals by sharing one proud English fact about Iranian science or art to gain <strong>+15 Wisdom</strong> immediately!</div></div><div class="card-motif"><span class="card-motif-line"></span><span style="color:#1d4ed8;font-size:10pt;">⚡</span><span class="card-motif-line"></span></div><div class="card-foot"><span>Oral Fluency Bonus</span><span>Keep in Hand</span></div></div></div>
+    </div>
+  </div>
+
+  <!-- SHEET 5: COLLECTOR CARD BACKS -->
+  <div class="sheet">
+    <h2 class="sheet-title"><span>Collector Card Backs (Cut &amp; Glue to Card Fronts)</span><span>Sheet 5 / 5</span></h2>
+    <div class="cards-grid">
+      <div class="card"><div class="card-back-inner back-mission"><svg class="back-mandala" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#e9b949" stroke-width="2" stroke-dasharray="4 4"/><polygon points="60,8 73,45 112,60 73,75 60,112 47,75 8,60 47,45" fill="none" stroke="#2ec4b6" stroke-width="2"/></svg><div class="back-emblem">✦</div><div class="back-label">MISSION CARD</div><div class="back-sub">The Turquoise Compass • Chronicles of Iran</div></div></div>
+      <div class="card"><div class="card-back-inner back-mission"><svg class="back-mandala" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#e9b949" stroke-width="2" stroke-dasharray="4 4"/><polygon points="60,8 73,45 112,60 73,75 60,112 47,75 8,60 47,45" fill="none" stroke="#2ec4b6" stroke-width="2"/></svg><div class="back-emblem">✦</div><div class="back-label">MISSION CARD</div><div class="back-sub">The Turquoise Compass • Chronicles of Iran</div></div></div>
+      <div class="card"><div class="card-back-inner back-event"><svg class="back-mandala" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#e9b949" stroke-width="2" stroke-dasharray="4 4"/><polygon points="60,8 73,45 112,60 73,75 60,112 47,75 8,60 47,45" fill="none" stroke="#fbe294" stroke-width="2"/></svg><div class="back-emblem">❖</div><div class="back-label">SILK ROAD EVENT</div><div class="back-sub">The Turquoise Compass • Cultural Dilemma</div></div></div>
+      <div class="card"><div class="card-back-inner back-event"><svg class="back-mandala" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#e9b949" stroke-width="2" stroke-dasharray="4 4"/><polygon points="60,8 73,45 112,60 73,75 60,112 47,75 8,60 47,45" fill="none" stroke="#fbe294" stroke-width="2"/></svg><div class="back-emblem">❖</div><div class="back-label">SILK ROAD EVENT</div><div class="back-sub">The Turquoise Compass • Cultural Dilemma</div></div></div>
+      <div class="card"><div class="card-back-inner back-action"><svg class="back-mandala" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#e9b949" stroke-width="2" stroke-dasharray="4 4"/><polygon points="60,8 73,45 112,60 73,75 60,112 47,75 8,60 47,45" fill="none" stroke="#38bdf8" stroke-width="2"/></svg><div class="back-emblem">⚡</div><div class="back-label">TACTICAL ACTION</div><div class="back-sub">The Turquoise Compass • Strategy Card</div></div></div>
+      <div class="card"><div class="card-back-inner back-action"><svg class="back-mandala" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#e9b949" stroke-width="2" stroke-dasharray="4 4"/><polygon points="60,8 73,45 112,60 73,75 60,112 47,75 8,60 47,45" fill="none" stroke="#38bdf8" stroke-width="2"/></svg><div class="back-emblem">⚡</div><div class="back-label">TACTICAL ACTION</div><div class="back-sub">The Turquoise Compass • Strategy Card</div></div></div>
+    </div>
+  </div>
+</body>
+</html>

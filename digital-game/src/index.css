@@ -1,0 +1,344 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-persian: "Vazirmatn", Tahoma, sans-serif;
+}
+
+:root {
+  --lapis-deep: #041016;
+  --lapis-mid: #08202b;
+  --lapis-light: #0f3342;
+  --brass-bright: #fff1c2;
+  --brass-gold: #e9b949;
+  --brass-burnished: #b8821d;
+  --brass-dark: #6b4509;
+  --turq-bright: #5ceee0;
+  --turq-glazed: #17b6a7;
+  --turq-deep: #095c5b;
+  --parchment-light: #fdf8ec;
+  --parchment-mid: #f4e6c7;
+  --parchment-edge: #e5cea0;
+  --parchment-grain: repeating-linear-gradient(
+    -35deg,
+    rgba(138, 95, 24, 0.02) 0px,
+    rgba(138, 95, 24, 0.02) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+  --lattice-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23E9B949' stroke-opacity='0.048' stroke-width='0.75'%3E%3Cpath d='M48 0L96 48L48 96L0 48Z'/%3E%3Crect x='22' y='22' width='52' height='52'/%3E%3Crect x='22' y='22' width='52' height='52' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='8' stroke='%232EC4B6' stroke-opacity='0.055'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #05131a;
+    color: #fbf5e6;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-persian {
+    font-family: var(--font-persian);
+    direction: rtl;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #4fe6d7;
+    outline-offset: 2px;
+  }
+}
+
+/* Deep Royal Safavid Lapis Lacquer Panel */
+.glass-panel {
+  position: relative;
+  background-color: #071b24;
+  background-image:
+    radial-gradient(circle at 18% 0%, rgba(233, 185, 73, 0.085), transparent 46%),
+    radial-gradient(circle at 86% 100%, rgba(46, 196, 182, 0.095), transparent 48%),
+    linear-gradient(162deg, rgba(14, 45, 59, 0.95) 0%, rgba(6, 21, 29, 0.98) 65%, rgba(4, 15, 22, 0.99) 100%);
+  border: 1px solid rgba(233, 185, 73, 0.34);
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 241, 194, 0.28),
+    inset 0 -1px 0 rgba(46, 196, 182, 0.14);
+}
+
+/* Burnished Brass Heirloom Bezel Glow */
+.gold-border-glow {
+  border: 1.5px solid rgba(233, 185, 73, 0.68);
+  box-shadow:
+    0 26px 64px rgba(0, 0, 0, 0.68),
+    0 0 36px rgba(233, 185, 73, 0.15),
+    0 0 0 1px rgba(107, 69, 9, 0.55),
+    inset 0 1px 0 rgba(255, 241, 194, 0.36),
+    inset 0 0 28px rgba(233, 185, 73, 0.06);
+}
+
+/* Warm Illuminated Cotton-Rag Manuscript Card with Offline Grain */
+.parchment-panel {
+  position: relative;
+  background-color: #f6ead0;
+  background-image:
+    var(--parchment-grain),
+    radial-gradient(circle at 90% 8%, rgba(233, 185, 73, 0.22), transparent 52%),
+    radial-gradient(circle at 8% 92%, rgba(23, 182, 167, 0.11), transparent 50%),
+    linear-gradient(158deg, #fdf8ec 0%, #f5e7c8 56%, #ebd5a6 100%);
+  color: #16232a;
+  border: 2px solid #c38c2b;
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.52),
+    0 5px 14px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 1px rgba(255, 250, 232, 0.68),
+    inset 0 0 32px rgba(168, 114, 24, 0.18);
+}
+
+/* Soft Gilded Vellum Sub-card inside Parchment or Lapis Folios */
+.ivory-card {
+  position: relative;
+  background-color: #fcf6e7;
+  background-image:
+    var(--parchment-grain),
+    linear-gradient(154deg, #fffdf6 0%, #f9eed4 68%, #f1e0b8 100%);
+  color: #132229;
+  border: 1.5px solid #cf9e42;
+  box-shadow:
+    0 8px 20px rgba(24, 18, 8, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 0 18px rgba(190, 134, 30, 0.08);
+}
+
+/* Carved Walnut & Inlaid Brass Tabletop Map Frame */
+.map-table-frame {
+  position: relative;
+  background:
+    radial-gradient(circle at 25% 15%, rgba(233, 185, 73, 0.16), transparent 48%),
+    linear-gradient(148deg, #4f311a 0%, #2f1b0d 48%, #1c1008 100%);
+  border: 3px solid #d4a342;
+  box-shadow:
+    0 28px 62px rgba(0, 0, 0, 0.78),
+    0 6px 18px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 236, 179, 0.45),
+    inset 0 0 0 2px rgba(84, 52, 18, 0.8),
+    inset 0 0 28px rgba(233, 185, 73, 0.28);
+}
+
+/* Tiny brass corner rivets for heirloom frames */
+.brass-rivet {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 30%, #fff4cf 0%, #e9b949 48%, #7d510b 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7), inset 0 0.5px 0 rgba(255, 255, 255, 0.75);
+}
+
+/* Recessed Jewel Cabochon Socket (for TopHud Seals & Relics) */
+.seal-socket {
+  background: radial-gradient(circle at 35% 30%, #0d2b38 0%, #041016 100%);
+  border: 1px solid rgba(233, 185, 73, 0.45);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 241, 194, 0.14);
+}
+
+.seal-cabochon-lit {
+  background: radial-gradient(circle at 32% 28%, #b9fff8 0%, #2ec4b6 48%, #096864 100%);
+  border: 1px solid #fbe294;
+  box-shadow:
+    0 0 9px rgba(46, 196, 182, 0.82),
+    inset 0 1px 1px rgba(255, 255, 255, 0.75);
+}
+
+/* Specular Brass & Glazed Turquoise Tactile Action Buttons */
+.btn-brass {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fce292 0%, #ebb949 46%, #cc901d 100%);
+  color: #1b1203;
+  border: 1px solid #fff3ca;
+  box-shadow:
+    0 10px 24px rgba(212, 152, 34, 0.34),
+    0 3px 0 #8a5a0c,
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -1px 0 rgba(130, 82, 10, 0.32);
+  transition: transform 140ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+.btn-brass:hover {
+  background: linear-gradient(180deg, #fff0b8 0%, #f5c95c 46%, #d99c25 100%);
+  box-shadow:
+    0 12px 26px rgba(233, 185, 73, 0.42),
+    0 3px 0 #8a5a0c,
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.85);
+}
+.btn-brass:active {
+  transform: translateY(1.5px);
+  box-shadow:
+    0 4px 12px rgba(212, 152, 34, 0.28),
+    0 1.5px 0 #8a5a0c,
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.btn-turquoise {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #74f5e8 0%, #23c7b7 48%, #0d8d84 100%);
+  color: #04191b;
+  border: 1px solid #d7fffb;
+  box-shadow:
+    0 10px 26px rgba(23, 182, 167, 0.36),
+    0 3px 0 #075956,
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -1px 0 rgba(6, 78, 76, 0.35);
+  transition: transform 140ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+.btn-turquoise:hover {
+  background: linear-gradient(180deg, #98fbf1 0%, #2fd8c7 48%, #109e94 100%);
+  box-shadow:
+    0 12px 28px rgba(46, 196, 182, 0.44),
+    0 3px 0 #075956,
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.86);
+}
+.btn-turquoise:active {
+  transform: translateY(1.5px);
+  box-shadow:
+    0 4px 12px rgba(23, 182, 167, 0.28),
+    0 1.5px 0 #075956,
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* Museum Specular Sheen for Collector Cards */
+.heirloom-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.heirloom-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 241, 194, 0.08) 46%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.heirloom-sheen:hover::after {
+  transform: translateX(120%);
+}
+
+/* Warm Gallery Lantern & Delicate Safavid Lattice Backdrop */
+.persian-bg-pattern {
+  background-color: #05131a;
+  background-image:
+    radial-gradient(ellipse 75% 48% at 50% -6%, rgba(233, 185, 73, 0.14) 0%, transparent 65%),
+    radial-gradient(circle at 12% 18%, rgba(46, 196, 182, 0.12) 0%, transparent 48%),
+    radial-gradient(circle at 88% 82%, rgba(233, 185, 73, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 50% 52%, rgba(12, 92, 99, 0.09) 0%, transparent 60%),
+    var(--lattice-pattern);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 96px 96px;
+}
+
+/* Delicate Pointed Persian Mihrab / Ogee Arch Fallback Radius */
+.mihrab-arch-outer {
+  border-radius: 52% 52% 1.6rem 1.6rem / 38% 38% 1.6rem 1.6rem;
+}
+
+.mihrab-arch-inner {
+  border-radius: 52% 52% 1.25rem 1.25rem / 38% 38% 1.25rem 1.25rem;
+}
+
+/* Hairline Tapered Brass Divider */
+.brass-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(233, 185, 73, 0.72) 50%, transparent 100%);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.95); opacity: 0.75; }
+  70% { transform: scale(1.24); opacity: 0; }
+  100% { transform: scale(1.24); opacity: 0; }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinSlowRev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-spin-ultra-slow {
+  animation: spinSlow 150s linear infinite;
+  will-change: transform;
+}
+
+.animate-spin-compass {
+  animation: spinSlow 56s linear infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+  will-change: transform;
+}
+
+.animate-spin-compass-rev {
+  animation: spinSlowRev 84s linear infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+  will-change: transform;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-spin-ultra-slow,
+  .animate-spin-compass,
+  .animate-spin-compass-rev,
+  .animate-pulse-ring {
+    animation: none;
+  }
+  .heirloom-sheen::after {
+    display: none;
+  }
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #041016;
+}
+::-webkit-scrollbar-thumb {
+  background: #1b5063;
+  border-radius: 9999px;
+  border: 2px solid #041016;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2ec4b6;
+}

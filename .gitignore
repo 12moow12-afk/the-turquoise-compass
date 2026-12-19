@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+digital-game/node_modules/
+
+# Build output (rebuilt automatically by Netlify)
+digital-game/dist/
+*.tsbuildinfo
+
+# Logs & caches
+*.log
+npm-debug.log*
+.vite/
+
+# Local environment, Netlify & OS files
+.netlify/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini

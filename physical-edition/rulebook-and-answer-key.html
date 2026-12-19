@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Turquoise Compass — Official Rulebook &amp; Answer Key</title>
+  <link rel="stylesheet" href="./fonts/fonts.css" />
+  <style>
+    * { box-sizing: border-box; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    body { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; background: #07161e; color: #1e293b; }
+    .toolbar { background: #06131a; color: #faf3e0; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid #2ec4b644; }
+    .btn { background: linear-gradient(90deg,#e9b949,#d99b26); color: #141005; border: none; padding: 9px 18px; border-radius: 8px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    @media print {
+      .toolbar { display: none; }
+      body { background: white; }
+      .page { width: 100% !important; margin: 0 !important; box-shadow: none !important; min-height: 0 !important; }
+      .page:not(:last-child) { page-break-after: always; break-after: page; }
+    }
+    @page { size: A4 portrait; margin: 9mm; }
+    .page { width: 192mm; min-height: 266mm; margin: 16px auto; background: #fcf6e8; padding: 9.5mm 11.5mm; border-radius: 8px; box-shadow: 0 12px 35px rgba(0,0,0,0.45); border: 2px solid #c99738; border-top: 9px solid #0d5c63; }
+    .hero-strip { display: grid; grid-template-columns: 1.75fr 1fr; gap: 12px; align-items: center; background: #081e28; color: #faf3e0; padding: 11px 15px; border-radius: 10px; border: 2px solid #e9b949; margin-bottom: 9px; }
+    .hero-strip img { width: 100%; height: 78px; object-fit: cover; border-radius: 8px; border: 1px solid #e9b949; display: block; }
+    h1, h2, h3 { font-family: "Cinzel", serif; color: #09212c; }
+    h1 { font-size: 18pt; margin: 0 0 2px; color: #fbe294; }
+    h3 { font-size: 10.8pt; margin: 8px 0 4px; }
+    .sub { color: #8ce9df; font-weight: 700; font-size: 8.5pt; }
+    .box { background: #f2e4c4; border-left: 4px solid #0d5c63; padding: 8px 12px; border-radius: 6px; margin: 8px 0; font-size: 8.7pt; line-height: 1.46; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    ul, ol { font-size: 8.5pt; line-height: 1.46; padding-left: 17px; margin: 4px 0; }
+    li { margin-bottom: 2.5px; }
+    .avatars-mini { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 5px 0 7px; }
+    .av-chip { text-align: center; background: #fff; border: 1px solid #c99738; border-radius: 8px; padding: 5px; font-size: 7.6pt; font-weight: 700; }
+    .av-chip img { width: 38px; height: 38px; border-radius: 999px; object-fit: cover; display: block; margin: 0 auto 3px; }
+    .rubric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 5px; }
+    .rubric-card { background: #fffdf8; border: 1.5px solid #c99738; border-radius: 8px; padding: 6.5px 8px; font-size: 7.6pt; line-height: 1.38; }
+    .rubric-card.top { border-color: #0d5c63; background: #eef9f8; }
+    .rubric-head { font-weight: 800; color: #0d5c63; font-size: 7.9pt; margin-bottom: 2px; }
+    table { width: 100%; border-collapse: collapse; font-size: 8.15pt; margin-top: 6px; background: #fff; }
+    th { background: #0d5c63; color: #fef3c7; text-align: left; padding: 6px 8px; }
+    td { border-bottom: 1px solid #cbd5e1; padding: 5.5px 8px; vertical-align: top; line-height: 1.38; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><strong>Official Illustrated Rulebook &amp; Answer Key (A4 Booklet):</strong> Press Ctrl+P to print or save PDF.</div>
+    <button class="btn" onclick="window.print()">Print Rulebook</button>
+  </div>
+
+  <!-- PAGE 1: RULES, SCORING & ORAL ENGLISH RUBRIC -->
+  <div class="page">
+    <div class="hero-strip">
+      <div>
+        <h1>The Turquoise Compass</h1>
+        <div class="sub">Official Rulebook • 5th National SAMPAD Carsooq (Axis 8-2)</div>
+        <div style="font-size:8.2pt;color:#cbd5e1;margin-top:4px;">Grades 7–9 English Adventure (CEFR A2+–B1) • Phygital Dual Edition</div>
+      </div>
+      <img src="./assets/hero-compass.jpg" alt="Turquoise Compass" />
+    </div>
+
+    <div class="box">
+      <strong>Story Background:</strong> It is 2035. Misinformation and cultural amnesia threaten the World Cultural Nexus. You are Young Cultural Navigators (2–4 players) entrusted with the Turquoise Compass. Travel across six living regions of Iran, complete authentic English missions, and restore the Six Seals of Identity!
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>1. Game Components</h3>
+        <ul>
+          <li><strong>1 Silk Road Game Board:</strong> 18 spaces (Heritage Gate, 6 Sanctuaries, 5 Caravansarais, 4 Events &amp; 2 Hazards).</li>
+          <li><strong>4 Guardian Tokens &amp; Die:</strong> Sina, Darya, Parsa, Noor + Fold-Up Compass Die (1–6).</li>
+          <li><strong>Color-Coded Decks (22 Cards):</strong> 12 Mission Cards, 6 Silk Road Event Cards &amp; 4 Tactical Action Cards with Companion Codes (plus Collector Card Backs).</li>
+          <li><strong>6 Region Seal Chips:</strong> Earned at each Sanctuary.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>2. Quick Setup &amp; Scoring Modes</h3>
+        <ol>
+          <li>Place the Game Board in the center and sort Mission, Event, and Action cards beside it.</li>
+          <li>Each player places their Guardian Token on <strong>Heritage Gate (0)</strong> with <strong>2 Action Cards</strong> and <strong>20 Wisdom</strong>.</li>
+          <li>Choose Victory Mode: <strong>Four-Seal Match</strong> (Standard classroom round, ~15 min) or <strong>Six-Seal Match</strong> (Grand expedition, ~25 min). <em>Digital Battle also supports a 3-Seal sprint.</em></li>
+        </ol>
+      </div>
+    </div>
+
+    <h3>Meet the Four Guardians</h3>
+    <div class="avatars-mini">
+      <div class="av-chip"><img src="./assets/avatar-sina.jpg" alt="Sina"/>Sina<br/><span style="color:#0d5c63;font-weight:600;">Navigator</span></div>
+      <div class="av-chip"><img src="./assets/avatar-darya.jpg" alt="Darya"/>Darya<br/><span style="color:#b45309;font-weight:600;">Scholar</span></div>
+      <div class="av-chip"><img src="./assets/avatar-parsa.jpg" alt="Parsa"/>Parsa<br/><span style="color:#15803d;font-weight:600;">Eco-Guardian</span></div>
+      <div class="av-chip"><img src="./assets/avatar-noor.jpg" alt="Noor"/>Noor<br/><span style="color:#0369a1;font-weight:600;">Cyber Chronicler</span></div>
+    </div>
+
+    <h3>3. How to Play &amp; Winning</h3>
+    <ul>
+      <li>On your turn, optionally play 1 <strong>Action Card</strong>, then roll the Compass Die and advance clockwise <span style="white-space:nowrap;">(spaces 0–17).</span></li>
+      <li><strong>Sanctuary (★):</strong> Draw that region's Mission Card and solve the English task within 60 seconds (verify via Answer Key or Companion Mode). Success earns the region's <strong>Seal</strong> and <strong>+40 Wisdom</strong> (or +10 Wisdom for trying).</li>
+      <li><strong>Gold Node:</strong> Draw 1 Tactical Action Card (+10 Wisdom). <strong>Event (?):</strong> Resolve dilemma (+20–25 Wisdom). <strong>Hazard (!):</strong> Block with Astrolabe Shield or pause next turn.</li>
+      <li><strong>Victory:</strong> First Guardian to collect <strong>4 Seals</strong> (Four-Seal) or <strong>6 Seals</strong> (Six-Seal) wins! Highest Wisdom breaks ties.</li>
+    </ul>
+
+    <h3>4. Oral English Rubric (For Classroom Facilitators &amp; Judges)</h3>
+    <div class="rubric-grid">
+      <div class="rubric-card top">
+        <div class="rubric-head">3 Stars • Seal Earned (+40W)</div>
+        Speaks clear, polite A2+–B1 English sentences; fulfills all Answer Key targets &amp; connects heritage accurately.
+      </div>
+      <div class="rubric-card">
+        <div class="rubric-head">2 Stars • Pass (+30W + Seal)</div>
+        Communicates the core answer understandably in English with minor grammar slips; 1 hint permitted.
+      </div>
+      <div class="rubric-card">
+        <div class="rubric-head">1 Star • Guided Retry (+10W)</div>
+        Incomplete English response or factual error; replay the card’s Companion MP3 audio &amp; try again next turn.
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: FACILITATOR & COMPANION ANSWER KEY -->
+  <div class="page">
+    <h2 style="margin:0 0 3px;font-size:15pt;">Facilitator &amp; Companion Answer Key</h2>
+    <p style="font-size:8.4pt;color:#0d5c63;font-weight:700;margin:0 0 6px;">Zero-Typo Verified Reference Sheet for Classroom &amp; Judging Sessions (18 Codes match Digital Companion Mode)</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%">Code</th>
+          <th style="width:22%">Region &amp; Topic</th>
+          <th style="width:65%">Expected Correct Answer &amp; Oral Check Criteria</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ISF-M1</strong></td>
+          <td>Isfahan (Girih Geometry)</td>
+          <td>Center = Gold Rosette | 4 Corners = Turquoise Stars | 4 Middle Edges = Lapis Borders. Oral English uses at least 2 spatial words (<em>center, corner, edge, opposite</em>).</td>
+        </tr>
+        <tr>
+          <td><strong>ISF-M2</strong></td>
+          <td>Isfahan (Brochure Fix)</td>
+          <td>1) <em>plain gray roofs</em> → <strong>brilliant turquoise tiled domes</strong>; 2) <em>factory machines</em> → <strong>by hand with traditional symmetry</strong>; 3) <em>hide crafts</em> → <strong>share stories globally</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>HAM-M1</strong></td>
+          <td>Hamadan (Student Health)</td>
+          <td>3 Healthy Remedies: Warm Saffron &amp; Rosewater Tea, Screen-Free Sunset at 9:30 PM, Dates, Walnuts &amp; Warm Milk. Advice uses <strong>"should"</strong> and <strong>"because"</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>HAM-M2</strong></td>
+          <td>Hamadan (Elder Care)</td>
+          <td>3 Caring Actions: Screen-Free Family Story &amp; Tea Hour, Gentle Morning Courtyard Walk, Warm Chamomile Herbal Compress.</td>
+        </tr>
+        <tr>
+          <td><strong>MAR-M1</strong></td>
+          <td>Maragheh (Observatory)</td>
+          <td>Al-Khwarizmi → Algebra/Algorithm → <strong>Coding</strong>; Al-Biruni → Earth’s Radius → <strong>Global Mapping &amp; GPS</strong>; Al-Tusi → Maragheh Observatory → <strong>Space Science</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>MAR-M2</strong></td>
+          <td>Maragheh (AI Debugger)</td>
+          <td>True date is <strong>1259 CE (13th century CE / 7th century AH)</strong>, not 1995. AI tools can invent confident false dates unless students verify sources.</td>
+        </tr>
+        <tr>
+          <td><strong>TOU-M1</strong></td>
+          <td>Touran (Cheetah &amp; Qanat)</td>
+          <td>Route water underground via Qanats (prevents evaporation); place a Green Wildlife Bridge across the highway; protect the Cheetah Den from highway traffic.</td>
+        </tr>
+        <tr>
+          <td><strong>TOU-M2</strong></td>
+          <td>Touran (Youth Action)</td>
+          <td>Speak 2 realistic English eco-actions: saving water daily, keeping natural parks plastic-free, and raising awareness for the Iranian Cheetah.</td>
+        </tr>
+        <tr>
+          <td><strong>SHZ-M1</strong></td>
+          <td>Shiraz &amp; Mashhad</td>
+          <td>Order of Saadi’s <em>Bani Adam</em>: (1) Human beings are members of a whole, (2) In creation of one essence and soul. (3) If one member is afflicted with pain, (4) Other members uneasy will remain.</td>
+        </tr>
+        <tr>
+          <td><strong>SHZ-M2</strong></td>
+          <td>Shiraz &amp; Mashhad (Guide)</td>
+          <td>Use warm welcoming English phrases and accurately highlight at least 2 real cultural or four-season strengths (e.g., Mashhad hospitality &amp; Shiraz gardens).</td>
+        </tr>
+        <tr>
+          <td><strong>TEH-M1</strong></td>
+          <td>Tehran Cyber-Hub</td>
+          <td>(A) UNESCO Qanats &amp; Heritage = <strong>Verified Fact</strong>. (B) Free-tablet link asking for school password = <strong>Cyber Privacy Trap</strong>. Rule: Never share passwords or personal IDs on urgent giveaway links.</td>
+        </tr>
+        <tr>
+          <td><strong>TEH-M2</strong></td>
+          <td>Tehran (2035 Career)</td>
+          <td>State 1 coherent English sentence connecting school subjects (math, art, biology, technology) + English skill to an ethical future career.</td>
+        </tr>
+        <tr>
+          <td><strong>EVT-01..06</strong></td>
+          <td>Silk Road Events</td>
+          <td><strong>01</strong> Verify UNESCO Qanats (+20W); <strong>02</strong> Listen to elder (+1 Roll/Energy, +20W); <strong>03</strong> Handmade Kalamkari (+25W); <strong>04</strong> Restful sleep (+1 Roll/Energy, +20W); <strong>05</strong> Edit AI &amp; cite <em>Al-Jabr</em>&nbsp;(+25W); <strong>06</strong> Polite directions (+25W).</td>
+        </tr>
+        <tr>
+          <td><strong>ACT-01..04</strong></td>
+          <td>Tactical Action Cards</td>
+          <td><em>Silk Road Caravan</em>&nbsp;(+2 spaces); <em>Astrolabe Shield</em>&nbsp;(blocks Desert Mirage / Signal Storm); <em>Scholar’s Momentum</em>&nbsp;(+20 Bonus Wisdom on next Sanctuary Seal); <em>Friendly Debate</em>&nbsp;(+15 Wisdom).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

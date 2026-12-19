@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Turquoise Compass — Carsooq Defense Presentation</title>
+  <link rel="stylesheet" href="./fonts/fonts.css" />
+  <style>
+    * { box-sizing: border-box; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    body { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; background: #051118; color: #faf3e0; }
+    .controls { position: sticky; top: 0; z-index: 50; background: #07161e; border-bottom: 1px solid #2ec4b644; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn { background: #2ec4b6; color: #05151c; border: none; padding: 8px 15px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 13px; }
+    .btn:disabled { opacity: 0.45; cursor: default; }
+    .btn-gold { background: #e9b949; color: #141005; }
+    .btn-ghost { background: rgba(255,255,255,0.09); color: #faf3e0; border: 1px solid rgba(46,196,182,0.4); }
+    .focus-nav { display: none; align-items: center; gap: 8px; }
+    body.is-focused .focus-nav { display: flex; }
+    body.is-focused .deck { min-height: calc(100vh - 54px); justify-content: center; padding: 16px; }
+    .slide-counter { font-size: 12.5px; font-weight: 800; color: #fbe294; padding: 0 6px; white-space: nowrap; }
+    .deck { display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 18px; }
+    .slide {
+      width: min(1120px, 94vw);
+      min-height: 540px;
+      height: auto;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(46,196,182,0.18), transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(233,185,73,0.1), transparent 40%),
+        linear-gradient(155deg, #09202b, #051219);
+      border: 2px solid rgba(233,185,73,0.52);
+      border-radius: 16px;
+      padding: 34px 42px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6), inset 0 0 40px rgba(46,196,182,0.05);
+    }
+    @media print {
+      .controls { display: none !important; }
+      body { background: #07161e; }
+      .deck { padding: 0 !important; gap: 0 !important; min-height: 0 !important; display: block !important; }
+      .slide { width: 1120px !important; height: 630px !important; min-height: 630px !important; padding: 38px 50px 30px !important; margin: 0 !important; box-shadow: none !important; border-radius: 0 !important; display: flex !important; }
+      .slide:not(:last-child) { page-break-after: always; break-after: page; }
+    }
+    @page { size: 297mm 167mm; margin: 0; }
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(46,196,182,0.22);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    .slide-body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .slide h1, .slide h2 { font-family: "Cinzel", serif; margin: 0; color: #faf3e0; }
+    .slide h2 { font-size: 29px; color: #fbe294; margin: 8px 0 14px; }
+    .tag { display: inline-block; align-self: flex-start; padding: 5px 14px; border-radius: 999px; background: rgba(46,196,182,0.16); border: 1px solid #2ec4b6; color: #8ce9df; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+    .grid2.center-v { align-items: center; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+    .card {
+      background: linear-gradient(155deg, rgba(14, 38, 50, 0.92), rgba(7, 22, 30, 0.95));
+      border: 1px solid rgba(46,196,182,0.34);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.35), inset 0 1px 0 rgba(251,226,148,0.14);
+    }
+    .card h3 { margin: 0 0 8px; color: #8ce9df; font-size: 16px; }
+    .card p, .card li { font-size: 13.5px; line-height: 1.55; color: #dbeafe; margin: 0; }
+    .card-pill { margin-top: 12px; padding-top: 9px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 11.5px; font-weight: 700; color: #fbe294; letter-spacing: 0.02em; }
+    .slide-img { width: 100%; border-radius: 14px; border: 2px solid rgba(233,185,73,0.5); object-fit: cover; display: block; }
+    .foot { display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px; margin-top: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th { background: rgba(46,196,182,0.2); color: #fbe294; text-align: left; padding: 9px 12px; border-bottom: 2px solid #e9b949; }
+    td { padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); color: #e2e8f0; }
+    .stat-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .stat-chip { background: rgba(233,185,73,0.1); border: 1px solid rgba(233,185,73,0.38); border-radius: 10px; padding: 8px 14px; font-size: 12.5px; color: #faf3e0; }
+    .stat-chip strong { color: #fbe294; }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <div><strong>Defense Presentation (14 Slides)</strong> — Print → Save PDF (Landscape) for Carsooq upload.</div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <div class="focus-nav" id="focusNav">
+        <button class="btn btn-ghost" id="prevBtn" onclick="stepSlide(-1)">← Prev</button>
+        <span class="slide-counter" id="slideCounter">Slide 1 / 14</span>
+        <button class="btn btn-ghost" id="nextBtn" onclick="stepSlide(1)">Next →</button>
+      </div>
+      <button class="btn" id="focusBtn" onclick="togglePresent()">Toggle Slide Focus</button>
+      <button class="btn btn-gold" onclick="window.print()">Export / Print PDF</button>
+    </div>
+  </div>
+
+  <div class="deck" id="deck">
+    <!-- SLIDE 1: COVER -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="grid2 center-v">
+          <div>
+            <span class="tag">5th National SAMPAD Carsooq • Axis 8-2</span>
+            <h1 style="font-size:44px;margin-top:14px;line-height:1.15;">The Turquoise Compass</h1>
+            <p style="font-size:18px;color:#8ce9df;font-weight:600;margin:10px 0 16px;">Chronicles of Iran: Science, Sacred Art, Nature &amp; Future Youth</p>
+            <p style="font-size:14px;color:#cbd5e1;line-height:1.65;">A dual-format ("Phygital") educational adventure game designed for Lower Secondary SAMPAD students (Grades 7–9, CEFR A2+–B1), uniting Iranian-Islamic identity with active English language skills.</p>
+            <div style="margin-top:20px;padding:12px 16px;background:rgba(233,185,73,0.12);border:1px solid #e9b94966;border-radius:10px;font-size:13px;">
+              <strong>Team Members:</strong> [Enter 2–4 Student Names Here] &nbsp;|&nbsp; <strong>School:</strong> [Your SAMPAD School]
+            </div>
+          </div>
+          <div>
+            <img src="./assets/hero-compass.jpg" alt="Hero Astrolabe and Turquoise Compass" class="slide-img" style="height:405px;" />
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>The Turquoise Compass • Chronicles of Iran</span><span>Slide 1 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 2: WHY THIS GAME WAS NEEDED -->
+    <section class="slide">
+      <div class="slide-body">
+        <span class="tag">Problem Statement</span>
+        <h2>Why Traditional Cultural Learning Needed an Upgrade</h2>
+        <div class="grid2" style="margin-top:4px;gap:16px;">
+          <div class="card">
+            <div>
+              <h3>1. Beyond Passive Multiple-Choice Trivia</h3>
+              <p>Many educational games simply put four-option textbook questions onto digital slides or basic dice-roll tracks. Students guess letters without building real English fluency.</p>
+            </div>
+            <div class="card-pill">6 Distinct Interactive Mini-Game Engines</div>
+          </div>
+          <div class="card">
+            <div>
+              <h3>2. Bridging Textbooks &amp; Real Identity</h3>
+              <p>Middle schoolers (Grades 7–9) need active tasks that connect school English with Iran’s scientific pioneers, living heritage, mental resilience, and digital media safety.</p>
+            </div>
+            <div class="card-pill">100% Aligned with Section 9 &amp; Page 6 Criteria</div>
+          </div>
+          <div class="card">
+            <div>
+              <h3>3. Active Communicative Production</h3>
+              <p>Students learn faster when they reconstruct poetry, negotiate polite cultural dialogues, debug AI misinformation, and solve visual geometry clues in English.</p>
+            </div>
+            <div class="card-pill">CEFR A2+–B1 Scaffolding + 78 Studio Neural MP3s</div>
+          </div>
+          <div class="card">
+            <div>
+              <h3>4. Equal Access: Phygital Dual Format</h3>
+              <p>By uniting a standalone Web Game Engine with a print-ready Physical Board Deck linked by lookup codes, the game works seamlessly in classrooms, homes, and Mashhad finals.</p>
+            </div>
+            <div class="card-pill">Offline Web Build + 22-Card Print Edition</div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>Pedagogical Motivation</span><span>Slide 2 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 3: CARSOOQ SECTION 9 ALIGNMENT -->
+    <section class="slide">
+      <div class="slide-body">
+        <span class="tag">Mandatory Section 9 Compliance</span>
+        <h2>Complete Alignment with Carsooq Themes &amp; Textbooks</h2>
+        <table style="margin-top:8px;">
+          <thead>
+            <tr>
+              <th>Region</th>
+              <th>Mandatory Sec. 9 Pillar</th>
+              <th>Modern Hook (Page 6)</th>
+              <th>Interactive Language Mechanic</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. Isfahan</strong></td><td>Iranian-Islamic Art &amp; Architecture</td><td>#6 Cultural Preservation, #12 Art</td><td>Dialogue + Girih Spatial Grid + Brochure Error Fix</td></tr>
+            <tr><td><strong>2. Hamadan &amp; Ray</strong></td><td>Ibn Sina Science, Lifestyle &amp; Elder Care</td><td>#2 Mental Health &amp; Digital Balance</td><td>Case Deduction + Brass Balance Scale + English Rx</td></tr>
+            <tr><td><strong>3. Maragheh</strong></td><td>Al-Khwarizmi, Al-Biruni &amp; Al-Tusi</td><td>#3 AI Ethics &amp; #10 Future Learning</td><td>3-Ring Rotating Astrolabe + AI Fact Debugger</td></tr>
+            <tr><td><strong>4. Touran Reserve</strong></td><td>Iranian Cheetah &amp; Qanat Engineering</td><td>#1 Climate Crisis &amp; #9 SDGs</td><td>4×4 Qanat Eco-Grid Strategy + Youth Pledge</td></tr>
+            <tr><td><strong>5. Shiraz &amp; Mashhad</strong></td><td>Hospitality, Pilgrimage &amp; Saadi Poetry</td><td>#6 Identity &amp; #11 Global Peace</td><td>Branching Envoy Dialogue + Bani Adam Builder</td></tr>
+            <tr><td><strong>6. Tehran Cyber-Hub</strong></td><td>Youth Role in Digital Representation</td><td>#4 Media, #5/#13 Careers &amp; #7 Cyber</td><td>Newsroom Fact-Checker + 2035 Career Matcher</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="foot"><span>Zero-Disqualification Safeguard</span><span>Slide 3 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 4: STORY & WORLD -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="grid2 center-v">
+          <div>
+            <span class="tag">Narrative Design</span>
+            <h2>Storyline: Restoring the 2035 Archive</h2>
+            <div class="card" style="margin-bottom:14px;">
+              <div>
+                <h3>The Hook</h3>
+                <p>In the year 2035, automated misinformation and cultural amnesia threaten the World Cultural Nexus. Young SAMPAD Navigators carry the <strong>Turquoise Compass</strong> across six living regions of Iran.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div>
+                <h3>Four Relatable Guardian Avatars</h3>
+                <p><strong>Sina</strong> (Compass Navigator), <strong>Darya</strong> (Manuscript Scholar), <strong>Parsa</strong> (Eco-Guardian), and <strong>Noor</strong> (Cyber Chronicler)—each bringing unique strategic perks.</p>
+              </div>
+            </div>
+          </div>
+          <div class="grid2" style="gap:12px;">
+            <img src="./assets/avatar-sina.jpg" alt="Sina" class="slide-img" style="height:200px;" />
+            <img src="./assets/avatar-darya.jpg" alt="Darya" class="slide-img" style="height:200px;" />
+            <img src="./assets/avatar-parsa.jpg" alt="Parsa" class="slide-img" style="height:200px;" />
+            <img src="./assets/avatar-noor.jpg" alt="Noor" class="slide-img" style="height:200px;" />
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>Story &amp; Character Cast</span><span>Slide 4 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 5: THREE PLAYABLE MODES -->
+    <section class="slide">
+      <div class="slide-body">
+        <span class="tag">System Architecture</span>
+        <h2>Three Complete Modes in One Unified Game</h2>
+        <div class="grid3" style="margin-top:12px;">
+          <div class="card">
+            <div>
+              <h3>1. Story Expedition</h3>
+              <p>Solo or co-op campaign with an illustrated 3-chapter Prologue across Iran’s map. Manage Compass Energy, handle ethical Silk Road Event dilemmas, collect 6 Heritage Relics with real gameplay powers, and unlock the Grand Convergence Finale + PNG Certificate.</p>
+            </div>
+            <div class="card-pill">1 Player / Co-op • 6 Relics &amp; Finale</div>
+          </div>
+          <div class="card">
+            <div>
+              <h3>2. 2–4 Player Board Battle</h3>
+              <p>Strategic multiplayer race matching the physical board! Play Pass-and-Play with teammates or challenge smart AI Scholars using an 18-space Silk Road track, Compass Die, Tactical Action Cards, and Sanctuary Trials.</p>
+            </div>
+            <div class="card-pill">3 / 4 / 6 Seals • Human &amp; AI Bots</div>
+          </div>
+          <div class="card">
+            <div>
+              <h3>3. Phygital Companion</h3>
+              <p>Built for the printed physical game! Enter any of the 18 Card Codes (<code>ISF-M1</code>–<code>TEH-M2</code> &amp; <code>EVT-01..06</code>) to hear studio neural MP3 pronunciation, launch a 60-second timer, roll a digital Compass Die, and verify answers.</p>
+            </div>
+            <div class="card-pill">18 Lookup Codes • Timer &amp; Die</div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>Phygital Architecture</span><span>Slide 5 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 6: THE INTERACTIVE MAP -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="grid2 center-v">
+          <div>
+            <span class="tag">World Navigation</span>
+            <h2>Handcrafted Illustrated Board Map</h2>
+            <p style="font-size:14.5px;line-height:1.65;color:#dbeafe;margin:0 0 16px;">Every landmark on the map connects directly to real Iranian geography and cultural symbols—serving seamlessly as both the Story Expedition screen and the 18-node Tabletop Battle track.</p>
+            <div class="card">
+              <div>
+                <h3>Authentic Gamification Loops</h3>
+                <p>Players balance Compass Energy, visit Caravansarais, trigger Silk Road Event encounters, and use Relics like <em>Avicenna's Brass Scale</em> or <em>Al-Biruni's Star Ring</em> strategically.</p>
+              </div>
+              <div class="card-pill">18-Node Track (0–17) • 6 Region Seals</div>
+            </div>
+          </div>
+          <div>
+            <img src="./assets/iran-map-board.jpg" alt="Illustrated Game Map" class="slide-img" style="height:395px;" />
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>Visual Board Design</span><span>Slide 6 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 7: REGIONS 1 TO 3 -->
+    <section class="slide">
+      <div class="slide-body">
+        <span class="tag">Gameplay Showcase (Part 1)</span>
+        <h2>Isfahan, Hamadan &amp; Maragheh Mechanics</h2>
+        <div class="grid3" style="margin-top:8px;">
+          <div class="card">
+            <div>
+              <img src="./assets/region-isfahan.jpg" alt="Isfahan" class="slide-img" style="height:145px;margin-bottom:10px;" />
+              <h3>Isfahan: Sacred Geometry</h3>
+              <p>Polite English artisan dialogue, interactive 3×3 Girih tile symmetry builder, and a 3-error travel brochure hunt.</p>
+            </div>
+            <div class="card-pill">Seal of Sacred Craft • ISF-M1/M2</div>
+          </div>
+          <div class="card">
+            <div>
+              <img src="./assets/region-hamadan.jpg" alt="Hamadan" class="slide-img" style="height:145px;margin-bottom:10px;" />
+              <h3>Hamadan: House of Healing</h3>
+              <p>Deduce patient needs (student stress &amp; elder loneliness) on an animated brass balance scale and write an English prescription.</p>
+            </div>
+            <div class="card-pill">Seal of Balanced Healing • HAM-M1/M2</div>
+          </div>
+          <div class="card">
+            <div>
+              <img src="./assets/region-maragheh.jpg" alt="Maragheh" class="slide-img" style="height:145px;margin-bottom:10px;" />
+              <h3>Maragheh: Observatory</h3>
+              <p>Rotate 3 concentric astrolabe rings for Al-Khwarizmi, Al-Biruni &amp; Al-Tusi, then debug AI hallucinations.</p>
+            </div>
+            <div class="card-pill">Seal of Celestial Truth • MAR-M1/M2</div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>No Generic Trivia Quizzes</span><span>Slide 7 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 8: REGIONS 4 TO 6 -->
+    <section class="slide">
+      <div class="slide-body">
+        <span class="tag">Gameplay Showcase (Part 2)</span>
+        <h2>Touran, Shiraz/Mashhad &amp; Tehran Mechanics</h2>
+        <div class="grid3" style="margin-top:8px;">
+          <div class="card">
+            <div>
+              <img src="./assets/region-touran.jpg" alt="Touran" class="slide-img" style="height:145px;margin-bottom:10px;" />
+              <h3>Touran: Cheetah Reserve</h3>
+              <p>Route underground Qanat channels &amp; build a Green Wildlife Bridge across a 4×4 eco-grid, then sign a climate pledge.</p>
+            </div>
+            <div class="card-pill">Seal of Living Earth • TOU-M1/M2</div>
+          </div>
+          <div class="card">
+            <div>
+              <img src="./assets/region-shiraz.jpg" alt="Shiraz" class="slide-img" style="height:145px;margin-bottom:10px;" />
+              <h3>Shiraz &amp; Mashhad</h3>
+              <p>Build Cultural Trust in a branching envoy dialogue and order the four English lines of Saadi’s <em>Bani Adam</em>.</p>
+            </div>
+            <div class="card-pill">Seal of Radiant Soul • SHZ-M1/M2</div>
+          </div>
+          <div class="card">
+            <div>
+              <img src="./assets/region-tehran.jpg" alt="Tehran" class="slide-img" style="height:145px;margin-bottom:10px;" />
+              <h3>Tehran Cyber-Hub</h3>
+              <p>Inspect source clues in a Newsroom Fact-Check Terminal to spot fake news &amp; password traps, plus map 2035 careers.</p>
+            </div>
+            <div class="card-pill">Seal of Enlightened Future • TEH-M1/M2</div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>Six Distinct Interactive Engines</span><span>Slide 8 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 9: LANGUAGE LEARNING & ACCESSIBILITY -->
+    <section class="slide">
+      <div class="slide-body">
+        <span class="tag">Middle School Pedagogy (Grades 7–9)</span>
+        <h2>Built-In Language Scaffolding &amp; Multi-Sensory Audio</h2>
+        <div class="grid2" style="margin-top:4px;gap:16px;">
+          <div class="card">
+            <div>
+              <h3>Clickable A2+–B1 Interactive Glossary</h3>
+              <p>All 12 academic &amp; cultural words (<em>astrolabe, qanat, symmetry, verify, empathy...</em>) highlight automatically—clicking reveals an English definition, example sentence, spoken audio, and optional Persian hint toggle.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <h3>5-Voice Studio Neural Narration + Acoustic SFX</h3>
+              <p>Zero robotic system TTS: 78 bundled studio neural MP3 clips pronounce Iranian names accurately offline, paired with toggleable Santoor-inspired ambient harmony and chimes.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <h3>5-Dimension Live Competency Telemetry</h3>
+              <p>The Judge &amp; Teacher Alignment Dashboard tracks live progress across Fluency, Cultural Wisdom, Critical Thinking, STEM Logic, and Civic Empathy.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <h3>Downloadable Guardian Certificate</h3>
+              <p>At the end of the Grand Convergence Finale, students generate a custom PNG Certificate bearing their name, rank title, and 5-skill profile.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>CEFR A2+–B1 Pedagogical Engineering</span><span>Slide 9 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 10: PHYSICAL BOARD EDITION -->
+    <section class="slide">
+      <div class="slide-body">
+        <span class="tag">Dual Format Print Suite</span>
+        <h2>Complete Print-Ready Physical Board Game</h2>
+        <div class="grid3" style="margin-top:10px;">
+          <div class="card">
+            <div>
+              <h3>Printable A3/A4 Map &amp; Tokens</h3>
+              <p>18-space Silk Road board matching the digital track exactly, plus cut-ready character tokens (Sina, Darya, Parsa, Noor), Fold-Up Die, and Six Seal chips.</p>
+            </div>
+            <div class="card-pill">2 Landscape Print Sheets</div>
+          </div>
+          <div class="card">
+            <div>
+              <h3>Color-Coded 22-Card Print Decks</h3>
+              <p>12 Mission Cards, 6 Silk Road Event Cards, 4 Tactical Action Cards &amp; Collector Card Backs across 5 A4 print sheets with dashed cut lines and Companion Lookup Codes.</p>
+            </div>
+            <div class="card-pill">5 A4 Sheets • 18 Companion Codes</div>
+          </div>
+          <div class="card">
+            <div>
+              <h3>Rulebook &amp; Answer Key</h3>
+              <p>Concise illustrated 2-page rulebook with setup steps, Four-Seal vs. Six-Seal scoring, an oral English rubric for facilitators, and verified answers for every card code.</p>
+            </div>
+            <div class="card-pill">2-Page A4 Facilitator Guide</div>
+          </div>
+        </div>
+        <div class="stat-strip">
+          <div class="stat-chip"><strong>100% Offline Ready:</strong> Bundled Cinzel, Plus Jakarta Sans &amp; Vazirmatn fonts + high-res JPG art</div>
+          <div class="stat-chip"><strong>Direct Phygital Sync:</strong> Every physical card matches Digital Companion Mode 1:1</div>
+        </div>
+      </div>
+      <div class="foot"><span>Physical + Digital Synergy</span><span>Slide 10 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 11: ENGINEERING & WORKFLOW -->
+    <section class="slide">
+      <div class="slide-body">
+        <span class="tag">Development Process</span>
+        <h2>Disciplined Engineering &amp; Quality Assurance</h2>
+        <div class="grid3" style="margin-top:10px;">
+          <div class="card" style="border-top:4px solid #2ec4b6;">
+            <div>
+              <div style="width:34px;height:34px;border-radius:999px;background:#2ec4b6;color:#05151c;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">1</div>
+              <h3>Phase 1: Curriculum Matrix</h3>
+              <p>Mapped every Section 9 rule and Grade 7–9 Prospect English function before writing a single line of code.</p>
+            </div>
+            <div class="card-pill">6 Regions • 12 Glossary Terms</div>
+          </div>
+          <div class="card" style="border-top:4px solid #e9b949;">
+            <div>
+              <div style="width:34px;height:34px;border-radius:999px;background:#e9b949;color:#141005;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">2</div>
+              <h3>Phase 2: Art &amp; Core Engine</h3>
+              <p>Created cohesive Persian-Islamic game illustrations and built a modular React + TypeScript + Vite engine with 78 bundled MP3s and offline-safe Web Audio.</p>
+            </div>
+            <div class="card-pill">React 19 • TypeScript • Vite</div>
+          </div>
+          <div class="card" style="border-top:4px solid #38bdf8;">
+            <div>
+              <div style="width:34px;height:34px;border-radius:999px;background:#38bdf8;color:#05151c;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">3</div>
+              <h3>Phase 3: Browser QA &amp; Polish</h3>
+              <p>Zero-typo editorial audit across all screens, print sheets, and cards—verified through automated live browser playtesting on desktop and mobile.</p>
+            </div>
+            <div class="card-pill">Zero Console Errors • Print-Verified</div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>Technical Rigor</span><span>Slide 11 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 12: PLAYTESTING PROTOCOL -->
+    <section class="slide">
+      <div class="slide-body">
+        <span class="tag">Classroom Validation</span>
+        <h2>Playtest Evaluation &amp; Refinement Protocol</h2>
+        <p style="font-size:14px;color:#cbd5e1;margin:0 0 14px;">Update this table with your team’s real classmate &amp; teacher playtest results before final submission:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Playtest Metric</th>
+              <th>Observation Target</th>
+              <th>Team Recorded Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Engagement &amp; Fun Rating</strong></td><td>Do 7th–9th graders prefer the 6 interactive tasks over standard quizzes?</td><td>[Insert Student Survey Score / 10]</td></tr>
+            <tr><td><strong>Average Match Duration</strong></td><td>Board Battle (4 Seals) ~15 min; Story Mode ~20–25 min</td><td>[Insert Observed Time]</td></tr>
+            <tr><td><strong>Vocabulary Retention</strong></td><td>Improvement on 12 target words (astrolabe, qanat, symmetry, verify...)</td><td>[Insert Pre/Post Score]</td></tr>
+            <tr><td><strong>Teacher Feedback Refinements</strong></td><td>Adjustments to English phrasing, hints, or physical card clarity</td><td>[Insert Key Improvements]</td></tr>
+          </tbody>
+        </table>
+        <div class="stat-strip">
+          <div class="stat-chip"><strong>Checklist:</strong> Run 1 digital 4-player match + 1 printed tabletop session with 5–10 classmates</div>
+        </div>
+      </div>
+      <div class="foot"><span>Real Evidence-Based Testing</span><span>Slide 12 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 13: IMPACT & FUTURE ROADMAP -->
+    <section class="slide">
+      <div class="slide-body">
+        <span class="tag">Growth &amp; Vision</span>
+        <h2>Educational Impact &amp; Future Roadmap</h2>
+        <div class="grid2" style="margin-top:4px;gap:16px;">
+          <div class="card">
+            <div>
+              <h3>Immediate Classroom Impact</h3>
+              <p>Turns English class into active exploration: students speak, read critically, debate ethics, and take genuine pride in Iranian-Islamic heritage.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <h3>Scalable Multi-Language Architecture</h3>
+              <p>Because content and glossary data are cleanly separated from game logic, Arabic and French Carsooq editions can be added effortlessly.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <h3>Teacher Analytics &amp; Classroom Mode</h3>
+              <p>Future expansion includes teacher-customizable mission packs for Grades 10–12 Vision textbooks and inter-school SAMPAD leaderboards.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <h3>Cultural Export</h3>
+              <p>Fully English-accessible adventure ready to introduce Iran’s scholars, nature, and hospitality to young learners globally.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>Long-Term Sustainability</span><span>Slide 13 / 14</span></div>
+    </section>
+
+    <!-- SLIDE 14: CLOSING -->
+    <section class="slide" style="text-align:center;align-items:center;">
+      <svg viewBox="0 0 200 200" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:420px;height:420px;opacity:0.06;pointer-events:none;"><circle cx="100" cy="100" r="90" fill="none" stroke="#e9b949" stroke-width="2" stroke-dasharray="5 5"/><polygon points="100,12 122,74 188,100 122,126 100,188 78,126 12,100 78,74" fill="none" stroke="#2ec4b6" stroke-width="2"/></svg>
+      <div class="slide-body" style="align-items:center;position:relative;z-index:2;">
+        <span class="tag" style="align-self:center;">Thank You • Live Demo Ready</span>
+        <img src="./assets/finale-sanctuary.jpg" alt="Grand Convergence Illuminated Sanctuary" style="width:430px;height:165px;object-fit:cover;border-radius:14px;border:2px solid rgba(233,185,73,0.6);box-shadow:0 12px 30px rgba(0,0,0,0.45);margin:14px auto 8px;display:block;" />
+        <h1 style="font-size:40px;margin-top:6px;">The Turquoise Compass</h1>
+        <p style="font-size:17px;color:#8ce9df;max-width:740px;margin:10px auto;">More than a game—a living bridge between Iran’s timeless scientific &amp; spiritual heritage and the English voice of tomorrow’s youth.</p>
+        <p style="font-size:13.5px;color:#fbe294;margin:8px 0 0;">We welcome the Scientific Committee’s questions and invite you to play!</p>
+      </div>
+      <div class="foot" style="width:100%;"><span>5th National SAMPAD Foreign Languages Carsooq</span><span>Slide 14 / 14</span></div>
+    </section>
+  </div>
+
+  <script>
+    let focused = false;
+    let idx = 0;
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const focusBtn = document.getElementById('focusBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const counter = document.getElementById('slideCounter');
+
+    function renderFocus() {
+      document.body.classList.toggle('is-focused', focused);
+      slides.forEach((s, i) => {
+        s.style.display = !focused || i === idx ? 'flex' : 'none';
+      });
+      if (focusBtn) focusBtn.textContent = focused ? 'Exit Slide Focus (Esc)' : 'Toggle Slide Focus';
+      if (counter) counter.textContent = `Slide ${idx + 1} / ${slides.length}`;
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx >= slides.length - 1;
+    }
+
+    function stepSlide(delta) {
+      if (!focused) return;
+      idx = Math.max(0, Math.min(slides.length - 1, idx + delta));
+      renderFocus();
+    }
+
+    function togglePresent() {
+      focused = !focused;
+      idx = 0;
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
+      renderFocus();
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (!focused) return;
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        stepSlide(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepSlide(-1);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        focused = false;
+        renderFocus();
+      }
+    });
+  </script>
+</body>
+</html>
