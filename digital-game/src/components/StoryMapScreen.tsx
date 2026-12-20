@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Coffee,
   Compass,
-  MapPin,
   Sparkles,
   Volume2,
   X,
@@ -49,6 +48,51 @@ const PIN_SHORT_LABELS: Record<RegionId, string> = {
   tehran: 'Tehran',
 };
 
+const PIN_ATLAS_SUBTITLES: Record<RegionId, string> = {
+  maragheh: 'Astronomy',
+  hamadan: 'Healing',
+  isfahan: 'Sacred Art',
+  tehran: 'Cyber Hub',
+  touran: 'Wildlife',
+  shiraz: 'Hospitality',
+};
+
+interface AtlasCalloutConfig {
+  side: 'left' | 'right';
+  labelY: number; // percentage Y center of side plaque
+  anchorX: number; // percentage X edge where leader line attaches to plaque
+  elbowX?: number; // optional X elbow for clean orthogonal routing
+  elbowY?: number; // optional Y elbow
+}
+
+// Balanced 3-left / 3-right museum atlas callout layout in open parchment margins
+const ATLAS_CALLOUTS: Record<RegionId, AtlasCalloutConfig> = {
+  maragheh: { side: 'left', labelY: 24, anchorX: 23 },
+  hamadan: { side: 'left', labelY: 40, anchorX: 23 },
+  isfahan: { side: 'left', labelY: 57, anchorX: 23, elbowX: 39, elbowY: 57 },
+  tehran: { side: 'right', labelY: 22, anchorX: 73.5, elbowX: 54, elbowY: 22 },
+  touran: { side: 'right', labelY: 40, anchorX: 73.5, elbowX: 61, elbowY: 40 },
+  shiraz: { side: 'right', labelY: 66, anchorX: 73.5 },
+};
+
+// Gentle curved Silk Road arcs connecting Iran's 6 heritage centers
+const SILK_ROAD_CURVES: Array<{
+  from: RegionId;
+  to: RegionId;
+  cx: number;
+  cy: number;
+}> = [
+  { from: 'maragheh', to: 'hamadan', cx: 31, cy: 33 },
+  { from: 'maragheh', to: 'tehran', cx: 39, cy: 26 },
+  { from: 'hamadan', to: 'tehran', cx: 40, cy: 35 },
+  { from: 'hamadan', to: 'isfahan', cx: 39, cy: 46 },
+  { from: 'tehran', to: 'touran', cx: 51, cy: 31 },
+  { from: 'tehran', to: 'isfahan', cx: 46, cy: 42 },
+  { from: 'isfahan', to: 'shiraz', cx: 43, cy: 59 },
+  { from: 'touran', to: 'isfahan', cx: 52, cy: 45 },
+  { from: 'touran', to: 'shiraz', cx: 58, cy: 54 },
+];
+
 export const StoryMapScreen: React.FC<StoryMapScreenProps> = ({
   progress,
   showPersian,
@@ -74,6 +118,11 @@ export const StoryMapScreen: React.FC<StoryMapScreenProps> = ({
 
   const selectedRegion = REGIONS.find((r) => r.id === selectedId) || REGIONS[0];
   const avatar = AVATARS.find((a) => a.id === progress.avatarId) || AVATARS[0];
+  const [hoveredId, setHoveredId] = useState<RegionId | null>(null);
+  const displayPlayerName =
+    progress.playerName.trim().toLowerCase() === 'navigator'
+      ? avatar.name
+      : progress.playerName;
   const allSixDone = progress.completedRegions.length >= 6;
   const scaleOwned = progress.unlockedRelics.includes('relic-scale');
   const scaleUsed = progress.usedRelics.includes('relic-scale');
@@ -117,20 +166,29 @@ export const StoryMapScreen: React.FC<StoryMapScreenProps> = ({
         <div className="lg:col-span-7 space-y-4">
           <div className="glass-panel gold-border-glow rounded-2xl p-3 sm:p-4 overflow-hidden">
             <PersianCorners color="#E9B949" size={20} />
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
-              <div className="flex items-center gap-2.5">
-                <img
-                  src={avatar.image}
-                  alt={avatar.name}
-                  className="w-9 h-9 rounded-lg object-cover border border-[#e9b949]/60"
-                />
-                <div>
-                  <div className="text-sm font-bold text-[#faf3e0]">
-                    {progress.playerName} •{' '}
-                    <span className="text-[#8ce9df]">{avatar.role}</span>
+            <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3 px-1">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="relative shrink-0">
+                  <img
+                    src={avatar.image}
+                    alt={avatar.name}
+                    className="w-10 h-10 rounded-xl object-cover border-2 border-[#e9b949]/75 shadow-md"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#071c26] border border-[#e9b949]/80 flex items-center justify-center text-[8px] font-extrabold text-[#fbe294]"
+                  >
+                    {progress.completedRegions.length}
+                  </span>
+                </div>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-1.5 text-sm font-bold text-[#faf3e0] leading-tight">
+                    <span className="truncate">{displayPlayerName}</span>
+                    <span className="text-[#e9b949]/70">•</span>
+                    <span className="text-[#8ce9df] font-semibold">{avatar.role}</span>
                   </div>
-                  <div className="text-[11px] text-slate-300">
-                    Click any landmark pin on Iran’s map to inspect and launch its mission
+                  <div className="text-[11px] text-slate-300/90 mt-0.5">
+                    Select any waypoint or atlas plaque to inspect its mission
                   </div>
                 </div>
               </div>
@@ -139,14 +197,14 @@ export const StoryMapScreen: React.FC<StoryMapScreenProps> = ({
                 <button
                   type="button"
                   onClick={triggerTravelEvent}
-                  className="px-3 py-1.5 rounded-lg bg-[#e9b949]/15 border border-[#e9b949]/40 text-[#fbe294] hover:bg-[#e9b949]/25 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-[#e9b949]/14 border border-[#e9b949]/45 text-[#fbe294] hover:bg-[#e9b949]/25 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-sm"
                   title={
                     allEventsResolved
                       ? 'All 6 Silk Road Events resolved — click to review'
                       : 'Draw an unresolved Silk Road Event encounter'
                   }
                 >
-                  <Sparkles className="w-3.5 h-3.5" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#e9b949]" />
                   {allEventsResolved
                     ? 'Review Events (6/6)'
                     : `Silk Road Event (${resolvedEventIds.length}/6)`}
@@ -161,7 +219,7 @@ export const StoryMapScreen: React.FC<StoryMapScreenProps> = ({
                   className={`px-3 py-1.5 rounded-lg border text-xs font-bold flex items-center gap-1.5 transition ${
                     isZeroEnergy && canRest
                       ? 'bg-emerald-500/25 border-emerald-300 text-emerald-100 ring-2 ring-emerald-400/50 animate-pulse cursor-pointer'
-                      : 'bg-[#52b788]/15 border-[#52b788]/40 text-emerald-200 hover:bg-[#52b788]/25 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer'
+                      : 'bg-[#0b2a36]/80 border-[#52b788]/40 text-emerald-200 hover:bg-[#13424a] disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer'
                   }`}
                   title={
                     progress.energy >= progress.maxEnergy
@@ -189,7 +247,7 @@ export const StoryMapScreen: React.FC<StoryMapScreenProps> = ({
               </div>
             )}
 
-            {/* Prominent Finale CTA above map below xl so it never collides with top-row pins */}
+            {/* Prominent Finale CTA above map when all 6 Seals are restored */}
             {allSixDone && (
               <button
                 type="button"
@@ -198,83 +256,244 @@ export const StoryMapScreen: React.FC<StoryMapScreenProps> = ({
                   sound.sealUnlock();
                   onEnterFinale();
                 }}
-                className="xl:hidden mb-3 w-full py-2 px-3 rounded-xl bg-[#07161e]/95 text-[#fbe294] font-display font-extrabold text-xs sm:text-sm shadow-[0_0_20px_rgba(233,185,73,0.45)] animate-pulse border-2 border-[#e9b949] hover:bg-[#0e2d3b] cursor-pointer"
+                className="mb-3 w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#071f29] via-[#0e3545] to-[#071f29] text-[#fbe294] font-display font-extrabold text-xs sm:text-sm shadow-[0_0_22px_rgba(233,185,73,0.4)] border-2 border-[#e9b949] hover:brightness-110 transition cursor-pointer"
               >
-                ★ Enter Convergence Finale ★
+                ★ All Six Seals Restored — Enter Convergence Finale ★
               </button>
             )}
 
-            {/* Carved Walnut & Brass Tabletop Map Board with Corner Rivets */}
+            {/* Carved Walnut & Brass Tabletop Atlas Frame */}
             <div className="map-table-frame p-2 sm:p-2.5 rounded-2xl relative">
               <span aria-hidden="true" className="brass-rivet absolute top-1.5 left-1.5 z-20" />
               <span aria-hidden="true" className="brass-rivet absolute top-1.5 right-1.5 z-20" />
               <span aria-hidden="true" className="brass-rivet absolute bottom-1.5 right-1.5 z-20" />
               <span aria-hidden="true" className="brass-rivet absolute bottom-1.5 left-1.5 z-20" />
 
-              <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-[#e9b949]/60 shadow-[inset_0_0_24px_rgba(0,0,0,0.45)] bg-[#0b1f2a]">
+              <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-[#e9b949]/65 bg-[#0b1f2a]">
                 <img
                   src="./assets/iran-map-board.jpg"
                   alt="Illustrated map of Iran showing six cultural and scientific regions"
                   className="w-full h-full object-cover select-none"
                 />
 
-                {/* Delicate Etched Cartographic Compass Rose Watermark (southwest sea margin) */}
+                {/* Soft antique folio edge vignette */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 shadow-[inset_0_0_32px_rgba(32,18,4,0.34)]"
+                />
+
+                {/* Delicate Etched Cartographic Compass Rose in open SW parchment margin */}
                 <svg
                   viewBox="0 0 80 80"
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-[4%] bottom-[5%] w-12 h-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 opacity-30 drop-shadow"
+                  className="pointer-events-none hidden sm:block absolute left-[13%] bottom-[9%] w-12 h-12 md:w-14 md:h-14 xl:w-16 xl:h-16 opacity-55"
                 >
-                  <circle cx="40" cy="40" r="34" fill="none" stroke="#5D3B08" strokeWidth="1" strokeDasharray="3 3" />
+                  <circle cx="40" cy="40" r="34" fill="none" stroke="#6E470B" strokeWidth="0.9" strokeDasharray="2.5 2.5" />
                   <circle cx="40" cy="40" r="24" fill="none" stroke="#7A4E0D" strokeWidth="0.8" />
-                  <polygon points="40,4 45,35 76,40 45,45 40,76 35,45 4,40 35,35" fill="#7A4E0D" fillOpacity="0.4" stroke="#5D3B08" strokeWidth="0.9" />
-                  <polygon points="40,16 43,37 64,40 43,43 40,64 37,43 16,40 37,37" fill="#0D5C63" fillOpacity="0.45" />
-                  <text x="40" y="13" textAnchor="middle" fill="#3B2506" fontSize="6" fontWeight="bold">N</text>
+                  <polygon points="40,5 44.5,35.5 75,40 44.5,44.5 40,75 35.5,44.5 5,40 35.5,35.5" fill="#7A4E0D" fillOpacity="0.32" stroke="#5D3B08" strokeWidth="0.85" />
+                  <polygon points="40,17 43,37 63,40 43,43 40,63 37,43 17,40 37,37" fill="#0D5C63" fillOpacity="0.48" />
+                  <text x="40" y="13" textAnchor="middle" fill="#3B2506" fontSize="6.5" fontWeight="bold" fontFamily="Cinzel, Georgia, serif">N</text>
                   <circle cx="40" cy="40" r="3" fill="#E9B949" stroke="#3B2506" strokeWidth="0.8" />
                 </svg>
 
-                {/* Subtle connecting Silk Road SVG lines */}
+                {/* Crisp un-stretched antique water captions */}
+                <span
+                  aria-hidden="true"
+                  style={{ left: '44.8%', top: '14%' }}
+                  className="pointer-events-none hidden sm:block absolute -translate-x-1/2 -translate-y-1/2 font-display italic text-[8px] md:text-[9px] xl:text-[10px] tracking-[0.18em] text-[#143d4c]/65 whitespace-nowrap select-none"
+                >
+                  CASPIAN SEA
+                </span>
+                <span
+                  aria-hidden="true"
+                  style={{ left: '41.5%', top: '76.5%', transform: 'translate(-50%, -50%) rotate(42deg)' }}
+                  className="pointer-events-none hidden sm:block absolute font-display italic text-[7.5px] md:text-[8.5px] xl:text-[9.5px] tracking-[0.14em] text-[#143d4c]/68 whitespace-nowrap select-none"
+                >
+                  PERSIAN GULF
+                </span>
+                <span
+                  aria-hidden="true"
+                  style={{ left: '68%', top: '91.5%' }}
+                  className="pointer-events-none hidden sm:block absolute -translate-x-1/2 -translate-y-1/2 font-display italic text-[7px] md:text-[8px] xl:text-[9px] tracking-[0.14em] text-[#143d4c]/70 whitespace-nowrap select-none"
+                >
+                  GULF OF OMAN
+                </span>
+
+                {/* Curved Silk Road Routes & Brass Atlas Leader Lines */}
                 <svg
                   viewBox="0 0 100 100"
                   preserveAspectRatio="none"
                   className="absolute inset-0 w-full h-full pointer-events-none"
                 >
-                  {REGIONS.map((r) =>
-                    r.neighbors.map((nId) => {
-                      if (r.id > nId) return null;
-                      const nb = REGIONS.find((x) => x.id === nId);
-                      if (!nb) return null;
-                      const bothDone =
-                        progress.completedRegions.includes(r.id) &&
-                        progress.completedRegions.includes(nb.id);
-                      return (
-                        <line
-                          key={`${r.id}-${nb.id}`}
-                          x1={r.mapPos.x}
-                          y1={r.mapPos.y}
-                          x2={nb.mapPos.x}
-                          y2={nb.mapPos.y}
-                          stroke={bothDone ? '#2EC4B6' : '#E9B949'}
-                          strokeWidth={bothDone ? '0.65' : '0.45'}
-                          strokeDasharray={bothDone ? undefined : '1.4 1.2'}
-                          strokeOpacity={bothDone ? '0.9' : '0.65'}
+                  {/* Curved Silk Road caravan arcs */}
+                  {SILK_ROAD_CURVES.map((arc) => {
+                    const a = REGIONS.find((r) => r.id === arc.from);
+                    const b = REGIONS.find((r) => r.id === arc.to);
+                    if (!a || !b) return null;
+                    const bothDone =
+                      progress.completedRegions.includes(a.id) &&
+                      progress.completedRegions.includes(b.id);
+                    const touchesActive =
+                      selectedId === a.id ||
+                      selectedId === b.id ||
+                      hoveredId === a.id ||
+                      hoveredId === b.id;
+                    const d = `M ${a.mapPos.x} ${a.mapPos.y} Q ${arc.cx} ${arc.cy} ${b.mapPos.x} ${b.mapPos.y}`;
+                    return (
+                      <g key={`${arc.from}-${arc.to}`}>
+                        <path
+                          d={d}
+                          fill="none"
+                          stroke={bothDone ? '#073b3a' : '#5e3c09'}
+                          strokeWidth={bothDone ? '0.95' : '0.72'}
+                          strokeOpacity={bothDone ? '0.55' : touchesActive ? '0.45' : '0.26'}
+                          strokeLinecap="round"
                         />
-                      );
-                    })
-                  )}
+                        <path
+                          d={d}
+                          fill="none"
+                          stroke={bothDone ? '#2EC4B6' : touchesActive ? '#E9B949' : '#B57B1C'}
+                          strokeWidth={bothDone ? '0.52' : touchesActive ? '0.42' : '0.32'}
+                          strokeDasharray={bothDone ? undefined : '1.15 0.95'}
+                          strokeOpacity={bothDone ? '0.95' : touchesActive ? '0.92' : '0.68'}
+                          strokeLinecap="round"
+                        />
+                      </g>
+                    );
+                  })}
+
+                  {/* Desktop Hairline Brass Leader Lines linking side plaques to true city dots */}
+                  {REGIONS.map((region) => {
+                    const cfg = ATLAS_CALLOUTS[region.id];
+                    const isSelected = selectedId === region.id;
+                    const isHovered = hoveredId === region.id;
+                    const isDone = progress.completedRegions.includes(region.id);
+                    const points =
+                      cfg.elbowX !== undefined && cfg.elbowY !== undefined
+                        ? `${cfg.anchorX},${cfg.labelY} ${cfg.elbowX},${cfg.elbowY} ${region.mapPos.x},${region.mapPos.y}`
+                        : `${cfg.anchorX},${cfg.labelY} ${region.mapPos.x},${region.mapPos.y}`;
+                    const strokeColor = isSelected
+                      ? '#E9B949'
+                      : isDone
+                      ? '#107c6f'
+                      : isHovered
+                      ? '#0d5c63'
+                      : '#7d5314';
+                    return (
+                      <g key={`leader-${region.id}`} className="hidden sm:block">
+                        <polyline
+                          points={points}
+                          fill="none"
+                          stroke="#fdf6e3"
+                          strokeWidth={isSelected ? '0.75' : '0.5'}
+                          strokeOpacity="0.55"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                        <polyline
+                          points={points}
+                          fill="none"
+                          stroke={strokeColor}
+                          strokeWidth={isSelected || isHovered ? '0.42' : '0.26'}
+                          strokeOpacity={isSelected || isHovered ? '0.95' : '0.65'}
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                        <circle
+                          cx={cfg.anchorX}
+                          cy={cfg.labelY}
+                          r={isSelected ? '0.65' : '0.45'}
+                          fill={strokeColor}
+                        />
+                      </g>
+                    );
+                  })}
                 </svg>
 
-                {/* Six Region Interactive Medallion Pins */}
+                {/* Desktop Museum Callout Plaques in empty Left & Right parchment margins */}
+                {REGIONS.map((region) => {
+                  const cfg = ATLAS_CALLOUTS[region.id];
+                  const isDone = progress.completedRegions.includes(region.id);
+                  const isSelected = selectedId === region.id;
+                  const isHovered = hoveredId === region.id;
+                  const stars = progress.regionStars?.[region.id] || (isDone ? 3 : 0);
+                  const isLeft = cfg.side === 'left';
+
+                  return (
+                    <button
+                      key={`plaque-${region.id}`}
+                      type="button"
+                      onMouseEnter={() => setHoveredId(region.id)}
+                      onMouseLeave={() => setHoveredId(null)}
+                      onClick={() => {
+                        sound.stopSpeech();
+                        sound.click();
+                        setSelectedId(region.id);
+                        setVocabPreview(null);
+                      }}
+                      style={{
+                        top: `${cfg.labelY}%`,
+                        left: isLeft ? '2.5%' : '73.5%',
+                        width: '20.5%',
+                      }}
+                      aria-label={`Select ${region.name}${isDone ? ` (${stars} stars)` : ''}`}
+                      className={`hidden sm:flex absolute -translate-y-1/2 items-center gap-1.5 px-1.5 md:px-2 py-1 rounded-lg border text-left transition-all duration-150 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#2ec4b6] ${
+                        isSelected
+                          ? 'bg-[#082530] border-[#e9b949] shadow-[0_6px_16px_rgba(4,20,28,0.45),0_0_0_1px_rgba(251,226,148,0.35)] scale-[1.03] z-20'
+                          : isDone
+                          ? 'bg-[#0a2c26]/95 border-emerald-400/75 shadow-[0_4px_10px_rgba(4,20,20,0.3)] hover:border-emerald-200 z-10'
+                          : isHovered
+                          ? 'bg-[#fff7e2] border-[#0d5c63] shadow-[0_5px_14px_rgba(55,34,6,0.28)] scale-[1.02] z-10'
+                          : 'bg-[#f8eed6]/95 border-[#9a6b21]/55 shadow-[0_3px_8px_rgba(55,34,6,0.18)] hover:bg-[#fff7e2] z-10'
+                      }`}
+                    >
+                      <span
+                        className="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full shrink-0 border border-white/60 shadow-inner"
+                        style={{
+                          backgroundColor: isDone ? '#34d399' : region.accentColor,
+                        }}
+                      />
+                      <span className="min-w-0 flex-1 leading-tight">
+                        <span
+                          className={`block font-display font-bold text-[8.5px] md:text-[9.5px] xl:text-[11.5px] whitespace-nowrap tracking-normal xl:tracking-wide ${
+                            isSelected
+                              ? 'text-[#fbe294]'
+                              : isDone
+                              ? 'text-emerald-100'
+                              : 'text-[#1c2b33]'
+                          }`}
+                        >
+                          {PIN_SHORT_LABELS[region.id]}
+                        </span>
+                        <span
+                          className={`block text-[7.5px] md:text-[8.5px] xl:text-[9.5px] font-semibold truncate ${
+                            isSelected
+                              ? 'text-[#8ce9df]'
+                              : isDone
+                              ? 'text-emerald-300'
+                              : 'text-[#7b5216]'
+                          }`}
+                        >
+                          {isDone ? `${'★'.repeat(stars)} Restored` : PIN_ATLAS_SUBTITLES[region.id]}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
+
+                {/* Compact Jewelled Waypoint Nodes at True Geographic Coordinates */}
                 {REGIONS.map((region) => {
                   const isDone = progress.completedRegions.includes(region.id);
                   const isSelected = selectedId === region.id;
+                  const isHovered = hoveredId === region.id;
                   const stars = progress.regionStars?.[region.id] || (isDone ? 3 : 0);
-                  // Place Isfahan's label above its pin so it never collides horizontally with Hamadan (45%, 32%) on 390px viewports
-                  const labelAbove = region.id === 'isfahan';
 
                   return (
                     <button
                       key={region.id}
                       type="button"
+                      onMouseEnter={() => setHoveredId(region.id)}
+                      onMouseLeave={() => setHoveredId(null)}
                       onClick={() => {
                         sound.stopSpeech();
                         sound.click();
@@ -287,84 +506,139 @@ export const StoryMapScreen: React.FC<StoryMapScreenProps> = ({
                       }}
                       aria-label={`Select ${region.name}${isDone ? ` (${stars} stars)` : ''}`}
                       className={`absolute -translate-x-1/2 -translate-y-1/2 group cursor-pointer focus-visible:ring-2 focus-visible:ring-[#2ec4b6] rounded-full ${
-                        isSelected ? 'z-20' : 'z-10'
+                        isSelected ? 'z-30' : isHovered ? 'z-20' : 'z-10'
                       }`}
                     >
-                      <div
-                        className={`relative flex items-center transition-transform duration-200 ${
-                          isSelected ? 'scale-105' : ''
-                        } ${labelAbove ? 'flex-col-reverse' : 'flex-col'}`}
-                      >
+                      <span className="relative flex items-center justify-center">
+                        {/* Subtle single golden focus ring on active waypoint */}
                         {isSelected && (
-                          <>
-                            <span className="hidden sm:block absolute -top-1.5 w-12 h-12 rounded-full border-2 border-[#e9b949]/75 animate-ping opacity-55 pointer-events-none" />
-                            <img
-                              src={avatar.image}
-                              alt={avatar.name}
-                              className="absolute -top-2 -right-2 sm:-top-3 sm:-right-4 w-4 h-4 sm:w-6 sm:h-6 rounded-full border-2 border-white shadow-md object-cover z-20"
-                            />
-                          </>
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-0 -m-1.5 rounded-full border-2 border-[#e9b949]/90 shadow-[0_0_12px_rgba(233,185,73,0.75)] animate-pulse pointer-events-none"
+                          />
                         )}
-                        <div
-                          className={`w-6 h-6 sm:w-8 sm:h-8 lg:w-8 lg:h-8 xl:w-10 xl:h-10 rounded-full flex items-center justify-center border-2 shadow-xl transition overflow-hidden ${
-                            isDone
-                              ? 'bg-emerald-950/90 border-emerald-300 ring-2 ring-emerald-400/60'
-                              : isSelected
-                              ? 'bg-[#e9b949] text-[#141005] border-white ring-2 xl:ring-4 ring-[#e9b949]/45'
-                              : 'bg-[#081f29]/95 text-[#8ce9df] border-[#2ec4b6] group-hover:scale-110'
-                          }`}
-                        >
-                          {isDone ? (
-                            <RegionSealSvg regionId={region.id} unlocked size={26} />
-                          ) : isSelected ? (
-                            <img
-                              src={region.image}
-                              alt={region.name}
-                              className="w-full h-full object-cover"
-                            />
-                          ) : (
-                            <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 xl:w-5 xl:h-5" />
-                          )}
-                        </div>
-                        <span
-                          className={`${
-                            labelAbove ? 'mb-0.5 xl:mb-1' : 'mt-0.5 xl:mt-1'
-                          } px-1 sm:px-2 xl:px-2.5 py-0 xl:py-0.5 rounded-md text-[8.5px] sm:text-[10px] lg:text-[9.5px] xl:text-xs font-bold whitespace-nowrap shadow-lg border leading-tight ${
-                            isSelected
-                              ? 'bg-[#e9b949] text-[#141005] border-white'
-                              : isDone
-                              ? 'bg-emerald-950/90 text-emerald-200 border-emerald-400/50'
-                              : 'bg-[#07161e]/92 text-[#faf3e0] border-[#2ec4b6]/45'
-                          }`}
-                        >
-                          {PIN_SHORT_LABELS[region.id]}
-                          {isDone && (
-                            <>
-                              <span className="hidden sm:inline xl:hidden"> ★{stars}</span>
-                              <span className="hidden xl:inline"> {'★'.repeat(stars)}</span>
-                            </>
-                          )}
-                        </span>
-                      </div>
+
+                        {isSelected ? (
+                          <span className="w-6 h-6 sm:w-8 sm:h-8 xl:w-9 xl:h-9 rounded-full border-2 border-[#fff4cc] ring-2 ring-[#071c26]/85 shadow-[0_6px_16px_rgba(0,0,0,0.55)] overflow-hidden bg-[#071c26] flex items-center justify-center">
+                            {isDone ? (
+                              <RegionSealSvg regionId={region.id} unlocked size={26} />
+                            ) : (
+                              <img
+                                src={region.image}
+                                alt={region.name}
+                                className="w-full h-full object-cover"
+                              />
+                            )}
+                          </span>
+                        ) : isDone ? (
+                          <span className="w-4.5 h-4.5 sm:w-5.5 sm:h-5.5 xl:w-6 xl:h-6 rounded-full bg-[#092b24] border-2 border-emerald-300 ring-1 ring-[#071c26]/80 shadow-md flex items-center justify-center transition-transform duration-150 group-hover:scale-125">
+                            <CheckCircle2 className="w-2.5 h-2.5 sm:w-3 sm:h-3 xl:w-3.5 xl:h-3.5 text-emerald-300" />
+                          </span>
+                        ) : (
+                          <span
+                            className={`w-3 h-3 sm:w-4 sm:h-4 xl:w-[18px] xl:h-[18px] rounded-full border-2 border-[#fdf3d0] ring-2 ring-[#071c26]/80 shadow-[0_2px_8px_rgba(0,0,0,0.45)] flex items-center justify-center transition-transform duration-150 ${
+                              isHovered ? 'scale-125' : 'group-hover:scale-125'
+                            }`}
+                            style={{ backgroundColor: region.accentColor }}
+                          >
+                            <span className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#071c26]/70" />
+                          </span>
+                        )}
+                      </span>
                     </button>
                   );
                 })}
+              </div>
 
-                {/* Central Finale Portal on wide desktop when all 6 Seals are restored */}
-                {allSixDone && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      sound.stopSpeech();
-                      sound.sealUnlock();
-                      onEnterFinale();
-                    }}
-                    style={{ left: '50%', top: '9%' }}
-                    className="hidden xl:block absolute -translate-x-1/2 -translate-y-1/2 px-3.5 py-1.5 rounded-2xl bg-[#07161e]/95 text-[#fbe294] font-display font-extrabold text-sm shadow-[0_0_24px_rgba(233,185,73,0.85)] animate-pulse border-2 border-[#e9b949] hover:bg-[#0e2d3b] cursor-pointer whitespace-nowrap z-30"
-                  >
-                    ★ Enter Convergence Finale ★
-                  </button>
-                )}
+              {/* Integrated Brass Atlas Footer Strip: 6 Seal Progress + Compact Legend */}
+              <div className="mt-2 px-2 sm:px-3 py-1.5 rounded-xl bg-[#071b24]/92 border border-[#e9b949]/35 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px]">
+                <div className="flex items-center gap-2">
+                  <span className="font-display font-bold uppercase tracking-[0.12em] text-[#fbe294]">
+                    Seals {progress.completedRegions.length}/6
+                  </span>
+                  <div className="flex items-center gap-1">
+                    {REGIONS.map((r) => {
+                      const done = progress.completedRegions.includes(r.id);
+                      const active = selectedId === r.id;
+                      return (
+                        <button
+                          key={`gem-${r.id}`}
+                          type="button"
+                          onClick={() => {
+                            sound.stopSpeech();
+                            sound.click();
+                            setSelectedId(r.id);
+                            setVocabPreview(null);
+                          }}
+                          title={`${r.name}${done ? ' (Seal Restored)' : ''}`}
+                          aria-label={`Jump to ${r.name}`}
+                          className={`w-3 h-3 rounded-full border transition cursor-pointer ${
+                            done
+                              ? 'bg-emerald-400 border-emerald-100 shadow-[0_0_6px_rgba(52,211,153,0.75)]'
+                              : active
+                              ? 'border-[#fbe294] scale-110'
+                              : 'border-white/30 opacity-65 hover:opacity-100'
+                          }`}
+                          style={
+                            !done
+                              ? { backgroundColor: active ? r.accentColor : '#0f2d3a' }
+                              : undefined
+                          }
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 text-slate-300 font-medium">
+                  <span className="flex items-center gap-1">
+                    <span className="w-2.5 h-2.5 rounded-full border-2 border-[#fff4cc] bg-[#082530] ring-1 ring-[#e9b949] inline-block" />
+                    Selected
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block" />
+                    Restored
+                  </span>
+                  <span className="hidden sm:flex items-center gap-1">
+                    <span className="w-3.5 border-t border-dashed border-[#e9b949] inline-block" />
+                    Silk Road
+                  </span>
+                </div>
+              </div>
+
+              {/* Mobile-only clean 2x3 Atlas Selector Dock (keeps phone map 100% uncluttered) */}
+              <div className="grid grid-cols-3 gap-1.5 mt-2 sm:hidden">
+                {REGIONS.map((region) => {
+                  const isDone = progress.completedRegions.includes(region.id);
+                  const isSelected = selectedId === region.id;
+                  return (
+                    <button
+                      key={`mob-${region.id}`}
+                      type="button"
+                      onClick={() => {
+                        sound.stopSpeech();
+                        sound.click();
+                        setSelectedId(region.id);
+                        setVocabPreview(null);
+                      }}
+                      className={`px-2 py-1.5 rounded-lg border text-[10.5px] font-bold flex items-center justify-center gap-1 transition cursor-pointer ${
+                        isSelected
+                          ? 'bg-[#082530] border-[#e9b949] text-[#fbe294]'
+                          : isDone
+                          ? 'bg-emerald-950/90 border-emerald-400/60 text-emerald-200'
+                          : 'bg-[#0b232e]/90 border-white/15 text-[#faf3e0]'
+                      }`}
+                    >
+                      <span
+                        className="w-2 h-2 rounded-full shrink-0"
+                        style={{
+                          backgroundColor: isDone ? '#34d399' : region.accentColor,
+                        }}
+                      />
+                      <span className="truncate">{PIN_SHORT_LABELS[region.id]}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
