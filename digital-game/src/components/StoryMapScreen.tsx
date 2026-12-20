@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Award,
+  Check,
   CheckCircle2,
   Coffee,
   Compass,
@@ -55,6 +56,16 @@ const PIN_ATLAS_SUBTITLES: Record<RegionId, string> = {
   tehran: 'Cyber Hub',
   touran: 'Wildlife',
   shiraz: 'Hospitality',
+};
+
+// Landmark focal points so every painted region photo frames cleanly inside circular medallions
+const PIN_PHOTO_FOCUS: Record<RegionId, string> = {
+  isfahan: '60% 35%',
+  hamadan: '38% 52%',
+  maragheh: '34% 38%',
+  touran: '72% 45%',
+  shiraz: '50% 52%',
+  tehran: '36% 45%',
 };
 
 interface AtlasCalloutConfig {
@@ -345,17 +356,17 @@ export const StoryMapScreen: React.FC<StoryMapScreenProps> = ({
                           d={d}
                           fill="none"
                           stroke={bothDone ? '#073b3a' : '#5e3c09'}
-                          strokeWidth={bothDone ? '0.95' : '0.72'}
-                          strokeOpacity={bothDone ? '0.55' : touchesActive ? '0.45' : '0.26'}
+                          strokeWidth={bothDone ? '0.62' : '0.6'}
+                          strokeOpacity={bothDone ? '0.52' : touchesActive ? '0.45' : '0.26'}
                           strokeLinecap="round"
                         />
                         <path
                           d={d}
                           fill="none"
                           stroke={bothDone ? '#2EC4B6' : touchesActive ? '#E9B949' : '#B57B1C'}
-                          strokeWidth={bothDone ? '0.52' : touchesActive ? '0.42' : '0.32'}
+                          strokeWidth={bothDone ? '0.32' : touchesActive ? '0.38' : '0.3'}
                           strokeDasharray={bothDone ? undefined : '1.15 0.95'}
-                          strokeOpacity={bothDone ? '0.95' : touchesActive ? '0.92' : '0.68'}
+                          strokeOpacity={bothDone ? '0.92' : touchesActive ? '0.92' : '0.68'}
                           strokeLinecap="round"
                         />
                       </g>
@@ -448,11 +459,21 @@ export const StoryMapScreen: React.FC<StoryMapScreenProps> = ({
                       }`}
                     >
                       <span
-                        className="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full shrink-0 border border-white/60 shadow-inner"
-                        style={{
-                          backgroundColor: isDone ? '#34d399' : region.accentColor,
-                        }}
-                      />
+                        className={`relative w-5 h-5 md:w-6 md:h-6 xl:w-7 xl:h-7 rounded-full shrink-0 overflow-hidden border shadow-sm ${
+                          isSelected
+                            ? 'border-[#e9b949]'
+                            : isDone
+                            ? 'border-emerald-300'
+                            : 'border-[#9a6b21]/65'
+                        }`}
+                      >
+                        <img
+                          src={region.image}
+                          alt=""
+                          style={{ objectPosition: PIN_PHOTO_FOCUS[region.id] }}
+                          className="w-full h-full object-cover"
+                        />
+                      </span>
                       <span className="min-w-0 flex-1 leading-tight">
                         <span
                           className={`block font-display font-bold text-[8.5px] md:text-[9.5px] xl:text-[11.5px] whitespace-nowrap tracking-normal xl:tracking-wide ${
@@ -481,7 +502,7 @@ export const StoryMapScreen: React.FC<StoryMapScreenProps> = ({
                   );
                 })}
 
-                {/* Compact Jewelled Waypoint Nodes at True Geographic Coordinates */}
+                {/* Photo Medallion Waypoint Nodes at True Geographic Coordinates */}
                 {REGIONS.map((region) => {
                   const isDone = progress.completedRegions.includes(region.id);
                   const isSelected = selectedId === region.id;
@@ -518,30 +539,36 @@ export const StoryMapScreen: React.FC<StoryMapScreenProps> = ({
                           />
                         )}
 
-                        {isSelected ? (
-                          <span className="w-6 h-6 sm:w-8 sm:h-8 xl:w-9 xl:h-9 rounded-full border-2 border-[#fff4cc] ring-2 ring-[#071c26]/85 shadow-[0_6px_16px_rgba(0,0,0,0.55)] overflow-hidden bg-[#071c26] flex items-center justify-center">
-                            {isDone ? (
-                              <RegionSealSvg regionId={region.id} unlocked size={26} />
-                            ) : (
-                              <img
-                                src={region.image}
-                                alt={region.name}
-                                className="w-full h-full object-cover"
-                              />
-                            )}
-                          </span>
-                        ) : isDone ? (
-                          <span className="w-4.5 h-4.5 sm:w-5.5 sm:h-5.5 xl:w-6 xl:h-6 rounded-full bg-[#092b24] border-2 border-emerald-300 ring-1 ring-[#071c26]/80 shadow-md flex items-center justify-center transition-transform duration-150 group-hover:scale-125">
-                            <CheckCircle2 className="w-2.5 h-2.5 sm:w-3 sm:h-3 xl:w-3.5 xl:h-3.5 text-emerald-300" />
-                          </span>
-                        ) : (
+                        <span
+                          className={`block rounded-full overflow-hidden bg-[#071c26] transition-transform duration-150 ${
+                            isSelected
+                              ? 'w-7 h-7 sm:w-9 sm:h-9 xl:w-11 xl:h-11 border-2 border-[#fff4cc] ring-2 ring-[#071c26]/90 shadow-[0_6px_18px_rgba(0,0,0,0.6)]'
+                              : isDone
+                              ? `w-5.5 h-5.5 sm:w-7 sm:h-7 xl:w-8 xl:h-8 border-2 border-emerald-300 ring-1 ring-[#071c26]/85 shadow-[0_4px_12px_rgba(0,0,0,0.5)] ${
+                                  isHovered ? 'scale-115' : 'group-hover:scale-115'
+                                }`
+                              : `w-5 h-5 sm:w-6.5 sm:h-6.5 xl:w-7.5 xl:h-7.5 border-2 border-[#fdf3d0] ring-1 ring-[#071c26]/85 shadow-[0_4px_10px_rgba(0,0,0,0.48)] ${
+                                  isHovered ? 'scale-115' : 'group-hover:scale-115'
+                                }`
+                          }`}
+                        >
+                          <img
+                            src={region.image}
+                            alt={region.name}
+                            style={{ objectPosition: PIN_PHOTO_FOCUS[region.id] }}
+                            className="w-full h-full object-cover"
+                          />
+                        </span>
+
+                        {/* Crisp corner checkmark badge when completed so the photo stays completely visible */}
+                        {isDone && (
                           <span
-                            className={`w-3 h-3 sm:w-4 sm:h-4 xl:w-[18px] xl:h-[18px] rounded-full border-2 border-[#fdf3d0] ring-2 ring-[#071c26]/80 shadow-[0_2px_8px_rgba(0,0,0,0.45)] flex items-center justify-center transition-transform duration-150 ${
-                              isHovered ? 'scale-125' : 'group-hover:scale-125'
+                            aria-hidden="true"
+                            className={`absolute -bottom-0.5 -right-0.5 rounded-full bg-emerald-500 border border-[#071c26] shadow flex items-center justify-center text-[#041812] ${
+                              isSelected ? 'w-3.5 h-3.5 sm:w-4 sm:h-4' : 'w-2.5 h-2.5 sm:w-3 sm:h-3'
                             }`}
-                            style={{ backgroundColor: region.accentColor }}
                           >
-                            <span className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#071c26]/70" />
+                            <Check className={isSelected ? 'w-2.5 h-2.5 sm:w-3 sm:h-3 stroke-[3.5]' : 'w-2 h-2 sm:w-2.5 sm:h-2.5 stroke-[3.5]'} />
                           </span>
                         )}
                       </span>
